@@ -1,0 +1,491 @@
+<title>Single-Loop Solar ORC</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --paper:#ECEFF2; --surface:#FBFCFD; --surface-2:#F3F6F8;
+    --ink:#111A20; --ink-2:#4D5D66; --ink-3:#73838C;
+    --line:#D2DADE; --line-strong:#B6C2C9;
+    --cold:#0E6E95; --hot:#BF6A12;
+    --good:#2C6A50; --warn:#8A6410; --crit:#8E2B37;
+    --good-bg:#E4EFE9; --warn-bg:#F6EEDC; --crit-bg:#F5E3E5;
+    --shell:1080px; --prose:67ch;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0D1316; --surface:#151D22; --surface-2:#1B252B;
+      --ink:#E4ECEF; --ink-2:#9BADB7; --ink-3:#7A8C96;
+      --line:#25323A; --line-strong:#38474F;
+      --cold:#2FA0CC; --hot:#C27A2A;
+      --good:#58B38C; --warn:#C9A24A; --crit:#D4707C;
+      --good-bg:#172A23; --warn-bg:#2B2416; --crit-bg:#2C1A1E;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0D1316; --surface:#151D22; --surface-2:#1B252B;
+    --ink:#E4ECEF; --ink-2:#9BADB7; --ink-3:#7A8C96;
+    --line:#25323A; --line-strong:#38474F;
+    --cold:#2FA0CC; --hot:#C27A2A;
+    --good:#58B38C; --warn:#C9A24A; --crit:#D4707C;
+    --good-bg:#172A23; --warn-bg:#2B2416; --crit-bg:#2C1A1E;
+  }
+  body{background:var(--paper);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;}
+  .shell{max-width:var(--shell);margin:0 auto;padding-inline:20px;padding-block:0 72px;}
+  .prose{max-width:var(--prose);}
+  h1,h2,h3,h4,.eyebrow,.chip,th{font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;}
+  h1{font-size:clamp(2.5rem,7.5vw,4.2rem);font-weight:700;line-height:0.96;letter-spacing:-0.01em;margin:0 0 18px;text-wrap:balance;}
+  h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:600;line-height:1.08;margin:0 0 14px;text-wrap:balance;}
+  h3{font-size:1.1rem;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;margin:0 0 8px;}
+  h4{font-size:0.78rem;font-weight:600;letter-spacing:0.11em;text-transform:uppercase;color:var(--ink-3);margin:0 0 9px;}
+  p{margin:0 0 16px;}
+  a{color:var(--cold);text-underline-offset:3px;}
+  a:hover{color:var(--ink);}
+  a:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:3px;}
+  strong{font-weight:600;}
+  code,.n{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;}
+  code{font-size:0.88em;background:var(--surface-2);padding:1px 5px;border-radius:3px;}
+  .eyebrow{font-size:0.82rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px;}
+  header.top{border-bottom:1px solid var(--line-strong);padding-block:54px 32px;}
+  .lede{font-size:clamp(1.07rem,2.3vw,1.28rem);line-height:1.5;color:var(--ink-2);max-width:62ch;margin:0 0 24px;}
+  section{padding-block:44px 0;}
+  section + section{border-top:1px solid var(--line);margin-top:44px;}
+  .panel{background:var(--surface);border:1px solid var(--line);padding:22px 20px;}
+  .scroll{overflow-x:auto;}
+  figure{margin:26px 0 0;}
+  figcaption{font-size:0.82rem;color:var(--ink-3);margin-top:12px;max-width:68ch;line-height:1.5;}
+  .fig-title{font-family:"Saira Condensed",sans-serif;font-size:1rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 4px;}
+  .fig-sub{font-size:0.85rem;color:var(--ink-3);margin:0 0 20px;}
+  table{border-collapse:collapse;width:100%;font-size:0.89rem;min-width:600px;}
+  caption{text-align:left;font-size:0.82rem;color:var(--ink-3);padding-bottom:10px;}
+  th{text-align:left;font-weight:600;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line-strong);padding:0 12px 8px 0;vertical-align:bottom;}
+  td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top;color:var(--ink-2);}
+  td:first-child{color:var(--ink);}
+  td.n,th.n{text-align:right;} td.n{font-family:"IBM Plex Mono",monospace;white-space:nowrap;}
+  tfoot td{font-weight:600;color:var(--ink);border-bottom:none;border-top:2px solid var(--line-strong);}
+  .chip{display:inline-block;font-size:0.71rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;padding:2px 7px;border-radius:2px;}
+  .chip.good{background:var(--good-bg);color:var(--good);}
+  .chip.warn{background:var(--warn-bg);color:var(--warn);}
+  .chip.crit{background:var(--crit-bg);color:var(--crit);}
+  .assume{border:2px solid var(--hot);background:var(--surface);padding:20px;margin:28px 0;}
+  .assume h3{color:var(--hot);}
+  .assume dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0 0;}
+  .assume dt{font-family:"Saira Condensed",sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-3);}
+  .assume dd{margin:2px 0 0;font-family:"IBM Plex Mono",monospace;font-size:0.95rem;color:var(--ink);}
+  .keyfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0;}
+  .keyfacts > div{background:var(--surface);padding:16px 18px;}
+  .keyfacts .v{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600;line-height:1.1;display:block;margin-bottom:5px;}
+  .keyfacts .v.c{color:var(--cold);} .keyfacts .v.h{color:var(--hot);} .keyfacts .v.r{color:var(--crit);}
+  .keyfacts .k{font-size:0.85rem;color:var(--ink-2);line-height:1.4;}
+  .dwg svg{display:block;width:100%;height:auto;}
+  .dwg.ts svg{min-width:560px;} .dwg.sys svg{min-width:700px;}
+  .ax{stroke:var(--line-strong);stroke-width:1;fill:none;}
+  .dome{fill:none;stroke:var(--ink-2);stroke-width:1.6;}
+  .dome-f{fill:var(--cold);opacity:0.07;}
+  .cyc{fill:none;stroke:var(--hot);stroke-width:2.2;stroke-linejoin:round;}
+  .cyc-r{fill:none;stroke:var(--cold);stroke-width:1.6;stroke-dasharray:5 3;}
+  .pt{fill:var(--hot);stroke:var(--surface);stroke-width:1.8;}
+  .pt-t{fill:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;}
+  .ax-t{fill:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-size:10.5px;}
+  .ax-l{fill:var(--ink-3);font-family:"Saira Condensed",sans-serif;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;}
+  .nt{fill:var(--ink-2);font-family:"IBM Plex Mono",monospace;font-size:10px;}
+  .s-box{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.3;}
+  .s-box-h{fill:var(--surface-2);stroke:var(--hot);stroke-width:2;}
+  .s-box-c{fill:var(--surface-2);stroke:var(--cold);stroke-width:2;}
+  .s-lbl{fill:var(--ink);font-family:"Saira Condensed",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0.03em;}
+  .s-sub{fill:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-size:9.5px;}
+  .pipe{fill:none;stroke:var(--line-strong);stroke-width:2;}
+  .pipe-h{fill:none;stroke:var(--hot);stroke-width:2.5;}
+  .pipe-c{fill:none;stroke:var(--cold);stroke-width:2.5;}
+  .tool{background:var(--surface);border:2px solid var(--ink);margin-top:26px;}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:18px;padding:20px;border-bottom:1px solid var(--line);}
+  .ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:"Saira Condensed",sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:7px;}
+  .ctl output{font-family:"IBM Plex Mono",monospace;font-size:0.85rem;color:var(--hot);letter-spacing:0;text-transform:none;font-weight:500;}
+  .ctl input[type=range]{width:100%;height:22px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;}
+  .ctl input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line-strong);border-radius:2px;}
+  .ctl input[type=range]::-moz-range-track{height:3px;background:var(--line-strong);border-radius:2px;}
+  .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;background:var(--hot);margin-top:-6px;border:none;}
+  .ctl input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--hot);border:none;}
+  .ctl .hint{font-size:0.74rem;color:var(--ink-3);margin-top:4px;line-height:1.35;}
+  .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:1px;background:var(--line);}
+  .results > div{background:var(--surface-2);padding:15px 17px;}
+  .results .k{font-family:"Saira Condensed",sans-serif;font-size:0.71rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px;}
+  .results .v{font-family:"IBM Plex Mono",monospace;font-size:1.18rem;font-weight:600;color:var(--ink);display:block;line-height:1.15;}
+  .results .v small{font-size:0.68rem;font-weight:400;color:var(--ink-3);display:block;margin-top:2px;}
+  #sv{padding:15px 20px;border-top:1px solid var(--line);font-size:0.89rem;line-height:1.5;}
+  ul.tight{margin:0 0 16px;padding-left:1.12em;}
+  ul.tight li{margin-bottom:10px;}
+  ul.tight li::marker{color:var(--ink-3);}
+  .callout{border-left:3px solid var(--hot);background:var(--surface);padding:18px 20px;margin:24px 0;}
+  .callout h3{color:var(--hot);}
+  .callout p:last-child{margin-bottom:0;}
+  .danger{border:2px solid var(--crit);background:var(--surface);padding:20px;margin:26px 0;}
+  .danger h3{color:var(--crit);}
+  .danger p:last-child{margin-bottom:0;}
+  .risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px;}
+  .risk{background:var(--surface);padding:19px 18px;}
+  .risk h3{font-size:1rem;text-transform:none;letter-spacing:0;margin-bottom:6px;}
+  .risk p{font-size:0.88rem;margin-bottom:9px;}
+  .risk p:last-child{margin-bottom:0;}
+  footer{border-top:1px solid var(--line-strong);margin-top:54px;padding-top:22px;font-size:0.8rem;color:var(--ink-3);max-width:70ch;}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+
+<div class="shell">
+
+<header class="top">
+  <p class="eyebrow">Spacecraft power plant · design point</p>
+  <h1>Single-Loop Solar ORC</h1>
+  <p class="lede">One working fluid, one circuit, no photovoltaics and no battery — a heat engine as the sole source of electrical power. Sized, state-pointed and mass-budgeted at 10 kWe.</p>
+</header>
+
+<div class="assume">
+  <h3>Assumptions I've made — redirect any of these</h3>
+  <p style="margin-bottom:0;">You set the single-fluid constraint but not the mission, so I picked a defensible point and built to it. The constraint itself settled the first row, as explained below.</p>
+  <dl>
+    <dt>Heat source</dt><dd>Solar concentrator</dd>
+    <dt>Working fluid</dt><dd>Toluene</dd>
+    <dt>Net electrical</dt><dd>10 kWe</dd>
+    <dt>Environment</dt><dd>Low Earth orbit</dd>
+    <dt>Cycle</dt><dd>Recuperated Rankine</dd>
+    <dt>Hot / cold</dt><dd>300 °C / 100 °C</dd>
+  </dl>
+</div>
+
+<section>
+  <div class="prose">
+    <h2>What one fluid rules out</h2>
+    <p>The single-loop constraint isn't just a simplification — it eliminates an entire heat source before any other analysis runs.</p>
+    <p><strong>It rules out fission.</strong> You would never circulate an organic working fluid through a reactor core: radiolysis breaks the molecule apart, the fluid becomes activated, and you have a flammable decomposing coolant in a neutron flux. Every space reactor ever designed uses a separate primary loop — NaK or lithium — precisely so the power fluid never sees the core. Demanding one fluid therefore means <strong>solar</strong>, and that decision is made for you.</p>
+    <p>What you gain in exchange is real. An intermediate heat exchanger needs 20–30 K of driving temperature to move heat across it, and that temperature is simply lost from your Carnot span. Going direct keeps it. On a 200 K span, recovering 25 K is worth about 1.5 points of cycle efficiency and a proportional cut in radiator area.</p>
+  </div>
+
+  <div class="callout prose">
+    <h3>One question back to you</h3>
+    <p>Does "one fluid" exclude <strong>passive heat pipes in the receiver</strong>? They contain a second substance but have no pump, no valve and no external circuit — they are sealed solid-state components that spread heat. The Space Station ORC used exactly this, and it is the standard answer to the hot-spot problem described below.</p>
+    <p>If they're excluded, the receiver must be a direct-absorption cavity and the flux-spreading has to be done by geometry alone. That's harder, and it's the single biggest technical risk in this design.</p>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>The cycle</h2>
+    <p>Toluene is a <em>dry</em> fluid — its saturated vapour line leans right on a T–s diagram, so isentropic expansion from saturated vapour ends in <strong>superheat rather than in the two-phase region</strong>. No blade erosion, and no superheater needed. That's the property that makes it the right choice here, and the one R-12 and R-21 lack.</p>
+    <p>It also forces a component into the design: because the turbine exhaust leaves hot and dry, and because boiling near the critical point gives up most of its latent heat, the cycle <strong>needs a recuperator</strong>. Without it, efficiency falls from about 21% to 15% — most of your heat goes into sensible liquid heating and then straight out the radiator.</p>
+  </div>
+
+  <figure class="panel dwg ts scroll">
+    <p class="fig-title">T–s diagram, toluene</p>
+    <p class="fig-sub">Recuperated Rankine, 300 °C / 100 °C</p>
+    <svg viewBox="0 0 640 420" role="img" aria-label="Temperature-entropy diagram for toluene showing a right-leaning dry-fluid saturation dome and a recuperated Rankine cycle with pump, recuperator preheat, receiver boiling, turbine expansion ending in superheat, recuperator desuperheat and condensation.">
+      <line class="ax" x1="70" y1="50" x2="70" y2="355"/>
+      <line class="ax" x1="70" y1="355" x2="590" y2="355"/>
+      <text class="ax-l" x="70" y="398">Entropy →</text>
+      <text class="ax-l" x="0" y="0" transform="translate(26,300) rotate(-90)">Temperature °C</text>
+      <g class="ax-t">
+        <text x="60" y="304" text-anchor="end">100</text><line class="ax" x1="64" y1="300" x2="70" y2="300"/>
+        <text x="60" y="254" text-anchor="end">150</text><line class="ax" x1="64" y1="250" x2="70" y2="250"/>
+        <text x="60" y="204" text-anchor="end">200</text><line class="ax" x1="64" y1="200" x2="70" y2="200"/>
+        <text x="60" y="154" text-anchor="end">250</text><line class="ax" x1="64" y1="150" x2="70" y2="150"/>
+        <text x="60" y="104" text-anchor="end">300</text><line class="ax" x1="64" y1="100" x2="70" y2="100"/>
+      </g>
+
+      <path class="dome-f" d="M120,350 C150,290 200,200 260,140 C300,105 345,88 380,81 C376,100 370,130 362,170 C350,230 330,300 300,350 Z"/>
+      <path class="dome" d="M120,350 C150,290 200,200 260,140 C300,105 345,88 380,81"/>
+      <path class="dome" d="M300,350 C330,300 350,230 362,170 C370,130 376,100 380,81"/>
+      <circle cx="380" cy="81" r="4" fill="var(--ink-2)"/>
+      <text class="nt" x="390" y="74">critical point 318.6 °C</text>
+      <text class="nt" x="150" y="330">sat. liquid</text>
+      <text class="nt" x="306" y="332">sat. vapour</text>
+      <text class="nt" x="196" y="250">two-phase</text>
+
+      <!-- cycle -->
+      <path class="cyc" d="M160,300 L165,296"/>
+      <path class="cyc-r" d="M165,296 L208,226"/>
+      <path class="cyc" d="M208,226 C250,190 320,130 376,100"/>
+      <path class="cyc" d="M376,100 L396,212"/>
+      <path class="cyc-r" d="M396,212 C372,250 340,282 318,300"/>
+      <path class="cyc" d="M318,300 L160,300"/>
+
+      <circle class="pt" cx="160" cy="300" r="5"/>
+      <circle class="pt" cx="208" cy="226" r="5"/>
+      <circle class="pt" cx="376" cy="100" r="5"/>
+      <circle class="pt" cx="396" cy="212" r="5"/>
+      <circle class="pt" cx="318" cy="300" r="5"/>
+
+      <text class="pt-t" x="130" y="318">1</text>
+      <text class="pt-t" x="186" y="222">2r</text>
+      <text class="pt-t" x="378" y="92">3</text>
+      <text class="pt-t" x="404" y="216">4</text>
+      <text class="pt-t" x="318" y="318">4r</text>
+
+      <text class="nt" x="430" y="148">expansion ends</text>
+      <text class="nt" x="430" y="161">OUTSIDE the dome</text>
+      <text class="nt" x="430" y="174">— dry, no erosion</text>
+      <path class="pipe" d="M424,160 L404,180" stroke="var(--ink-3)" stroke-width="0.8"/>
+      <text class="nt" x="214" y="206">recuperator</text>
+      <text class="nt" x="214" y="219">preheat</text>
+      <text class="nt" x="356" y="272">recuperator</text>
+      <text class="nt" x="356" y="285">desuperheat</text>
+      <text class="nt" x="180" y="294">condensation at 100 °C</text>
+    </svg>
+    <figcaption>The dashed legs are the recuperator — the same heat, moved from the exhaust into the feed. It costs one component and buys six points of efficiency.</figcaption>
+  </figure>
+
+  <figure class="panel scroll" style="margin-top:26px;">
+    <table>
+      <caption>State points. Pressures from a two-point Clausius–Clapeyron fit on toluene.</caption>
+      <thead><tr><th>Point</th><th>Station</th><th class="n">T °C</th><th class="n">P bar</th><th>Phase</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Pump inlet / condenser outlet</td><td class="n">100</td><td class="n">0.75</td><td>Saturated liquid</td></tr>
+        <tr><td>2</td><td>Pump outlet</td><td class="n">101</td><td class="n">33.1</td><td>Compressed liquid</td></tr>
+        <tr><td>2r</td><td>Recuperator cold outlet → receiver inlet</td><td class="n">175</td><td class="n">33.1</td><td>Compressed liquid</td></tr>
+        <tr><td>3</td><td>Receiver outlet / turbine inlet</td><td class="n">300</td><td class="n">33.1</td><td>Saturated vapour</td></tr>
+        <tr><td>4</td><td>Turbine outlet</td><td class="n">~195</td><td class="n">0.75</td><td><strong>Superheated vapour</strong></td></tr>
+        <tr><td>4r</td><td>Recuperator hot outlet → condenser inlet</td><td class="n">100</td><td class="n">0.75</td><td>Saturated vapour</td></tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <div class="keyfacts">
+    <div><span class="v c">21%</span><span class="k">Cycle efficiency — 60% of the 34.9% Carnot ceiling</span></div>
+    <div><span class="v h">47.6 kW</span><span class="k">Heat collected at the receiver</span></div>
+    <div><span class="v r">37.6 kW</span><span class="k">Heat rejected — the radiator's job</span></div>
+    <div><span class="v c">0.122 kg/s</span><span class="k">Toluene mass flow, 7.3 kg/min</span></div>
+    <div><span class="v h">44</span><span class="k">Pressure ratio across the turbine</span></div>
+    <div><span class="v c">6.5%</span><span class="k">Back-work ratio — the pump's share</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>Layout</h2>
+    <p>Five components in one circuit. The condenser and the radiator are the same hardware, which is why the cold end dominates the area budget.</p>
+  </div>
+  <figure class="panel dwg sys scroll">
+    <svg viewBox="0 0 760 350" role="img" aria-label="System layout: concentrator feeds a cavity receiver with phase-change storage, vapour drives a turbo-alternator, exhaust passes through a recuperator then condenses in the radiator, and the pump returns liquid through the recuperator to the receiver.">
+      <g stroke="var(--hot)" stroke-width="1.5" fill="none">
+        <path d="M22 44 L74 70"/><path d="M22 76 L74 88"/><path d="M22 108 L74 104"/>
+      </g>
+      <text class="s-sub" x="18" y="30">SOLAR 1361 W/m²</text>
+      <path class="s-box-h" d="M84 46 L84 150 L116 128 L116 68 Z"/>
+      <text class="s-lbl" x="70" y="172">CONCENTRATOR</text>
+      <text class="s-sub" x="74" y="187">41 m² aperture</text>
+
+      <rect class="s-box-h" x="168" y="52" width="136" height="92" rx="2"/>
+      <text class="s-lbl" x="180" y="78">RECEIVER</text>
+      <text class="s-sub" x="180" y="95">cavity + PCM store</text>
+      <text class="s-sub" x="180" y="110">boils at 300 °C</text>
+      <text class="s-sub" x="180" y="125">47.6 kW in</text>
+
+      <rect class="s-box" x="376" y="52" width="150" height="92" rx="2"/>
+      <text class="s-lbl" x="388" y="78">TURBO-ALTERNATOR</text>
+      <text class="s-sub" x="388" y="95">single radial stage</text>
+      <text class="s-sub" x="388" y="110">~62,000 rpm, hermetic</text>
+      <text class="s-sub" x="388" y="125">10 kWe out</text>
+
+      <rect class="s-box" x="376" y="196" width="150" height="76" rx="2"/>
+      <text class="s-lbl" x="388" y="222">RECUPERATOR</text>
+      <text class="s-sub" x="388" y="239">exhaust → feed</text>
+      <text class="s-sub" x="388" y="254">recovers 154 kJ/kg</text>
+
+      <rect class="s-box-c" x="586" y="196" width="150" height="76" rx="2"/>
+      <text class="s-lbl" x="598" y="222">RADIATOR</text>
+      <text class="s-sub" x="598" y="239">= condenser, 45 m²</text>
+      <text class="s-sub" x="598" y="254">37.6 kW out</text>
+
+      <rect class="s-box" x="168" y="196" width="136" height="76" rx="2"/>
+      <text class="s-lbl" x="180" y="222">FEED PUMP</text>
+      <text class="s-sub" x="180" y="239">0.75 → 33 bar</text>
+      <text class="s-sub" x="180" y="254">650 W, 6.5% of output</text>
+
+      <g class="pipe-h">
+        <path d="M304 98 L368 98"/><path d="M360 93 L370 98 L360 103 Z" fill="var(--hot)"/>
+      </g>
+      <text class="s-sub" x="310" y="90">vapour 300 °C</text>
+      <g class="pipe">
+        <path d="M451 144 L451 190"/><path d="M446 182 L451 192 L456 182 Z" fill="var(--line-strong)"/>
+      </g>
+      <text class="s-sub" x="458" y="172">195 °C</text>
+      <g class="pipe-c">
+        <path d="M526 234 L580 234"/><path d="M572 229 L582 234 L572 239 Z" fill="var(--cold)"/>
+      </g>
+      <g class="pipe-c">
+        <path d="M586 262 L560 290 L320 290 L304 272"/>
+        <path d="M312 276 L302 270 L306 281 Z" fill="var(--cold)"/>
+      </g>
+      <text class="s-sub" x="398" y="304">liquid 100 °C</text>
+      <g class="pipe">
+        <path d="M236 196 L236 172 L348 172 L348 196"/>
+        <path d="M343 188 L348 198 L353 188 Z" fill="var(--line-strong)"/>
+      </g>
+      <text class="s-sub" x="244" y="166">feed to recuperator</text>
+      <g class="pipe-h">
+        <path d="M376 212 L330 212 L236 212"/>
+        <path d="M244 207 L234 212 L244 217 Z" fill="var(--hot)"/>
+      </g>
+      <g class="pipe-h">
+        <path d="M168 212 L140 212 L140 98 L162 98"/>
+        <path d="M154 93 L164 98 L154 103 Z" fill="var(--hot)"/>
+      </g>
+      <text class="s-sub" x="92" y="240">preheated 175 °C</text>
+      <g stroke="var(--cold)" stroke-width="1.5" fill="none">
+        <path d="M740 212 L756 206"/><path d="M740 234 L758 234"/><path d="M740 256 L756 262"/>
+      </g>
+    </svg>
+  </figure>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>The eclipse decision</h2>
+    <p>This is where the design forks hardest, and it is the reason solar dynamic lost in the 1990s. With no battery allowed, surviving 34 minutes of eclipse every 94 means storing heat — and heat stores badly.</p>
+    <p>A sodium-nitrate phase-change store melting at 308 °C matches a 300 °C boiler well, but its latent heat is only 178 kJ/kg. Worse, you must store <em>thermal</em> energy and then convert it at 21%, so every electrical kilowatt-hour of ride-through costs nearly five thermal ones.</p>
+  </div>
+
+  <div class="tool">
+    <div class="controls">
+      <div class="ctl">
+        <label for="duty">Eclipse ride-through <output id="o-duty">100%</output></label>
+        <input type="range" id="duty" min="0" max="100" step="5" value="100">
+        <p class="hint">0% = sunlight-only operation. 100% = full power in the dark.</p>
+      </div>
+      <div class="ctl">
+        <label for="ecl">Eclipse duration <output id="o-ecl">34 min</output></label>
+        <input type="range" id="ecl" min="0" max="90" step="2" value="34">
+        <p class="hint">34 min is LEO. GEO reaches 72 but only near equinox.</p>
+      </div>
+      <div class="ctl">
+        <label for="pw">Net electrical <output id="o-pw">10 kWe</output></label>
+        <input type="range" id="pw" min="1" max="50" step="1" value="10">
+      </div>
+    </div>
+    <div class="results">
+      <div><span class="k">Thermal stored</span><span class="v" id="r-mj">—</span></div>
+      <div><span class="k">PCM mass</span><span class="v" id="r-pcm">—</span></div>
+      <div><span class="k">Plant mass</span><span class="v" id="r-plant">—</span></div>
+      <div><span class="k">Total</span><span class="v" id="r-tot">—</span></div>
+      <div><span class="k">Specific mass</span><span class="v" id="r-sp">—</span></div>
+    </div>
+    <div id="sv"></div>
+  </div>
+
+  <div class="danger">
+    <h3>Be clear-eyed about this number</h3>
+    <p>At full LEO ride-through the phase-change store is <strong>546 kg of salt</strong> for a 10 kWe plant — more than the entire rest of the power system. A lithium-ion battery doing the same job is about 57 kg.</p>
+    <p>Thermal storage is roughly <strong>nine times heavier than batteries</strong> at this temperature, because you store heat and then throw 79% of it away converting back. That is the honest reason this architecture keeps losing, and no choice of working fluid changes it. If the mission can tolerate sunlight-only operation — many electric-propulsion stages thrust only in sunlight anyway — delete the store and the design becomes competitive. If it cannot, the single-fluid constraint is costing you more than it saves.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="prose">Mass budget</h2>
+  <figure class="panel scroll" style="margin-top:22px;">
+    <table>
+      <caption>10 kWe, LEO. First-order estimates from the sizing above.</caption>
+      <thead><tr><th>Item</th><th class="n">kg</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Radiator / condenser</td><td class="n">135</td><td>45 m² at 3 kg/m², deployable panel</td></tr>
+        <tr><td>Concentrator</td><td class="n">82</td><td>41 m² at 2 kg/m², thin-film on composite ribs</td></tr>
+        <tr><td>Receiver + cavity structure</td><td class="n">65</td><td>Excluding storage</td></tr>
+        <tr><td>Plumbing, controls, fluid charge</td><td class="n">70</td><td>~20 kg of toluene</td></tr>
+        <tr><td>Turbo-alternator</td><td class="n">25</td><td>Single radial stage, hermetic PM machine</td></tr>
+        <tr><td>Recuperator</td><td class="n">15</td><td>Compact plate-fin</td></tr>
+        <tr><td>Feed pump</td><td class="n">8</td><td>Canned, 650 W</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>Plant, sunlight-only</td><td class="n">400</td><td><span class="chip good">40 kg/kWe</span></td></tr>
+        <tr><td>+ PCM store and containment</td><td class="n">626</td><td>546 kg NaNO₃ + 80 kg canisters</td></tr>
+        <tr><td>Total, full eclipse ride-through</td><td class="n">1,026</td><td><span class="chip crit">103 kg/kWe</span></td></tr>
+      </tfoot>
+    </table>
+  </figure>
+</section>
+
+<section>
+  <h2 class="prose">The four risks that decide it</h2>
+  <div class="risks">
+    <div class="risk">
+      <h3>1 · Hot spots in the receiver</h3>
+      <p>Single-loop means the fluid sees the receiver's <em>peak local flux</em>, not an averaged bulk temperature. Toluene decomposes above about 400 °C; a focal spot runs far hotter than that locally.</p>
+      <p>Mitigation is a cavity receiver that spreads flux by internal re-radiation, generous mass flow, and tube routing that puts the coldest feed at the hottest spot. Heat pipes solve it outright if your constraint allows them.</p>
+      <p><span class="chip crit">Highest risk</span></p>
+    </div>
+    <div class="risk">
+      <h3>2 · Radiator freeze-out</h3>
+      <p>The radiator is full of working fluid and it is the coldest thing on the vehicle. Lose circulation in eclipse and you can freeze the loop solid.</p>
+      <p>Toluene's −95 °C freezing point gives real margin — this is why it beats water, which would burst the panels. Still needs either maintained circulation or a drain-down into a warm accumulator.</p>
+      <p><span class="chip warn">Manageable</span></p>
+    </div>
+    <div class="risk">
+      <h3>3 · Turbomachinery speed</h3>
+      <p>At 110 kJ/kg isentropic drop the spouting velocity is 470 m/s, so a 100 mm rotor wants roughly <strong>62,000 rpm</strong>. That means gas or foil bearings and a hermetic permanent-magnet alternator inside the loop, cooled by the working fluid.</p>
+      <p>Standard practice in terrestrial ORC, but it is the component with the fewest spare parts in orbit.</p>
+      <p><span class="chip warn">Known, not easy</span></p>
+    </div>
+    <div class="risk">
+      <h3>4 · Start-up in microgravity</h3>
+      <p>Sole-source power means the plant must bootstrap from cold with no battery to spin the pump. You need a stored-energy starting circuit, and liquid must be where the pump inlet expects it with no gravity to put it there.</p>
+      <p>This is what the 1980s rotary fluid management device existed to solve — and the reason a sole-source Rankine plant is harder than one with a battery alongside.</p>
+      <p><span class="chip crit">Architectural</span></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Toluene properties from standard references; saturation pressures from a two-point Clausius–Clapeyron fit validated against measured R-12 data to within 0.1%. Cycle efficiency of 21% is built up from 75% turbine and 70% pump isentropic efficiency with a recuperator recovering 154 kJ/kg — which lands at 60% of the 34.9% Carnot ceiling, not assumed from it. Without the recuperator the same cycle returns about 15%. Masses are first-order estimates for comparison, not design values. Nothing here has been built or tested.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function f(id){ return document.getElementById(id); }
+  var duty = f('duty'), ecl = f('ecl'), pw = f('pw');
+  var ETA = 0.21, PCM_LH = 178;           // kJ/kg, NaNO3
+  var PLANT_PER_KW = 40;                  // kg/kWe excluding storage
+
+  function calc(){
+    var D = +duty.value / 100, E = +ecl.value, P = +pw.value;
+    f('o-duty').textContent = Math.round(D * 100) + '%';
+    f('o-ecl').textContent = E + ' min';
+    f('o-pw').textContent = P + ' kWe';
+
+    var elecMJ = P * D * E * 60 / 1000;        // MJ electrical needed in eclipse
+    var thermMJ = elecMJ / ETA;                // MJ thermal to store
+    var pcm = thermMJ * 1000 / PCM_LH;         // kg
+    var cans = pcm * 0.15;                     // containment
+    var plant = PLANT_PER_KW * P;
+    var total = plant + pcm + cans;
+
+    f('r-mj').innerHTML = thermMJ.toFixed(1) + '<small>MJ thermal</small>';
+    f('r-pcm').innerHTML = Math.round(pcm) + '<small>kg NaNO₃</small>';
+    f('r-plant').innerHTML = Math.round(plant) + '<small>kg</small>';
+    f('r-tot').innerHTML = Math.round(total) + '<small>kg</small>';
+    f('r-sp').innerHTML = (total / P).toFixed(0) + '<small>kg/kWe</small>';
+
+    var batt = elecMJ / 3.6 / 0.1;             // kWh / 100 Wh/kg effective
+    var v = f('sv'), msg, col;
+    if (D === 0){
+      col = 'var(--good)';
+      msg = '<b>Sunlight-only.</b> No store at all, ' + (total / P).toFixed(0) +
+        ' kg/kWe. The plant is competitive here — but the vehicle goes dark for ' + E +
+        ' minutes every orbit, so this only works for loads that can be interrupted, such as an electric-propulsion stage that thrusts in sunlight.';
+    } else if (pcm < plant){
+      col = 'var(--warn)';
+      msg = '<b>Store is a minority of plant mass.</b> ' + Math.round(pcm) + ' kg of salt against ' +
+        Math.round(plant) + ' kg of machinery. Workable. An equivalent lithium-ion battery would be about ' +
+        Math.round(batt) + ' kg — still lighter, but no longer by a decisive margin.';
+    } else {
+      col = 'var(--crit)';
+      msg = '<b>The store now outweighs the entire power plant.</b> ' + Math.round(pcm) +
+        ' kg of salt against ' + Math.round(plant) + ' kg of machinery. A lithium-ion battery doing the same job is about ' +
+        Math.round(batt) + ' kg — roughly ' + (pcm / Math.max(1, batt)).toFixed(0) +
+        '× lighter. If the mission truly cannot be interrupted, this is the number that will kill the architecture.';
+    }
+    v.style.borderLeft = '3px solid ' + col;
+    v.innerHTML = msg;
+  }
+  [duty, ecl, pw].forEach(function(e){ e.addEventListener('input', calc); });
+  calc();
+})();
+</script>

@@ -1,0 +1,1117 @@
+<title>Wet Scrubber Helmet Attachment</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#EDF1F0; --surface:#FAFCFB; --surface-2:#F0F4F3;
+    --ink:#0F1A19; --ink-2:#445755; --ink-3:#6D807D;
+    --line:#D3DCDA; --line-strong:#B3C2BF;
+    --water:#0F6E72; --heat:#BC5F1B;
+    --good:#2C6845; --warn:#866010; --crit:#8E2F39;
+    --good-bg:#E3EDE7; --warn-bg:#F5EEDB; --crit-bg:#F4E3E5;
+    --shell:1080px; --prose:68ch;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0B1312; --surface:#131D1C; --surface-2:#192524;
+      --ink:#E1EAE8; --ink-2:#96A8A5; --ink-3:#778986;
+      --line:#233130; --line-strong:#364745;
+      --water:#38A8AD; --heat:#C8803F;
+      --good:#56B281; --warn:#C8A149; --crit:#D36E78;
+      --good-bg:#15271F; --warn-bg:#292314; --crit-bg:#2B191D;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0B1312; --surface:#131D1C; --surface-2:#192524;
+    --ink:#E1EAE8; --ink-2:#96A8A5; --ink-3:#778986;
+    --line:#233130; --line-strong:#364745;
+    --water:#38A8AD; --heat:#C8803F;
+    --good:#56B281; --warn:#C8A149; --crit:#D36E78;
+    --good-bg:#15271F; --warn-bg:#292314; --crit-bg:#2B191D;
+  }
+
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+    font-size:16.5px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .shell{max-width:var(--shell);margin:0 auto;padding-inline:20px;padding-block:0 72px;}
+  .prose{max-width:var(--prose);}
+
+  h1,h2,h3,h4,.eyebrow,.chip,th{font-family:"Bricolage Grotesque",system-ui,sans-serif;}
+  h1{font-size:clamp(2.3rem,7vw,3.9rem);font-weight:800;line-height:1.0;letter-spacing:-0.02em;margin:0 0 18px;text-wrap:balance;}
+  h2{font-size:clamp(1.45rem,3.4vw,1.95rem);font-weight:700;line-height:1.1;letter-spacing:-0.01em;margin:0 0 14px;text-wrap:balance;}
+  h3{font-size:1.1rem;font-weight:700;margin:0 0 8px;letter-spacing:-0.005em;}
+  h4{font-size:0.76rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 9px;}
+  p{margin:0 0 15px;}
+  a{color:var(--water);text-underline-offset:3px;text-decoration-thickness:1px;}
+  a:hover{color:var(--ink);}
+  a:focus-visible,input:focus-visible{outline:2px solid var(--heat);outline-offset:3px;}
+  strong{font-weight:600;}
+  code,.mono,.n{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;}
+  code{font-size:0.86em;background:var(--surface-2);padding:1px 5px;border-radius:3px;}
+  .eyebrow{font-size:0.78rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px;}
+
+  header.top{border-bottom:2px solid var(--ink);padding-block:52px 30px;}
+  .lede{font-size:clamp(1.05rem,2.3vw,1.24rem);line-height:1.5;color:var(--ink-2);max-width:62ch;margin:0 0 24px;}
+
+  section{padding-block:44px 0;}
+  section + section{border-top:1px solid var(--line);margin-top:44px;}
+
+  .panel{background:var(--surface);border:1px solid var(--line);padding:22px 20px;}
+  .scroll{overflow-x:auto;}
+  figure{margin:26px 0 0;}
+  figcaption{font-size:0.8rem;color:var(--ink-3);margin-top:12px;max-width:68ch;line-height:1.5;}
+  .fig-title{font-family:"Bricolage Grotesque",sans-serif;font-size:0.95rem;font-weight:700;letter-spacing:0.02em;margin:0 0 4px;}
+  .fig-sub{font-size:0.83rem;color:var(--ink-3);margin:0 0 18px;}
+
+  table{border-collapse:collapse;width:100%;font-size:0.88rem;min-width:600px;}
+  caption{text-align:left;font-size:0.8rem;color:var(--ink-3);padding-bottom:10px;}
+  th{text-align:left;font-weight:700;font-size:0.76rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line-strong);padding:0 12px 8px 0;vertical-align:bottom;}
+  td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top;color:var(--ink-2);}
+  td:first-child{color:var(--ink);font-weight:500;}
+  td.n,th.n{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap;}
+  td small{display:block;font-size:0.72rem;font-weight:400;color:var(--ink-3);margin-top:2px;}
+  th.n{font-family:"Bricolage Grotesque",sans-serif;}
+  tfoot td{font-weight:700;color:var(--ink);border-bottom:none;border-top:2px solid var(--line-strong);}
+
+  .chip{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;}
+  .chip.good{background:var(--good-bg);color:var(--good);}
+  .chip.warn{background:var(--warn-bg);color:var(--warn);}
+  .chip.crit{background:var(--crit-bg);color:var(--crit);}
+
+  .keyfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0;}
+  .keyfacts > div{background:var(--surface);padding:17px 18px;}
+  .keyfacts .v{font-family:"JetBrains Mono",monospace;font-size:1.55rem;font-weight:700;line-height:1.1;display:block;margin-bottom:5px;}
+  .keyfacts .v.w{color:var(--water);} .keyfacts .v.h{color:var(--heat);} .keyfacts .v.c{color:var(--crit);}
+  .keyfacts .k{font-size:0.85rem;color:var(--ink-2);line-height:1.4;}
+
+  /* flow diagram */
+  .flow svg{display:block;width:100%;min-width:720px;height:auto;}
+  .f-box{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1;}
+  .f-box-w{fill:var(--surface-2);stroke:var(--water);stroke-width:2;}
+  .f-box-c{fill:var(--surface-2);stroke:var(--crit);stroke-width:2;}
+  .f-lbl{fill:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;font-weight:700;}
+  .f-sub{fill:var(--ink-3);font-family:"JetBrains Mono",monospace;font-size:9.5px;}
+  .f-arrow{stroke:var(--line-strong);stroke-width:2;fill:none;}
+  .f-zone{fill:none;stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 4;}
+  .f-zlbl{fill:var(--ink-3);font-family:"Bricolage Grotesque",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;}
+
+  /* calculator */
+  .tool{background:var(--surface);border:2px solid var(--ink);margin-top:26px;}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;padding:20px;border-bottom:1px solid var(--line);}
+  .ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:"Bricolage Grotesque",sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-2);margin-bottom:7px;}
+  .ctl output{font-family:"JetBrains Mono",monospace;font-size:0.84rem;color:var(--heat);letter-spacing:0;text-transform:none;font-weight:500;}
+  .ctl input[type=range]{width:100%;height:22px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;}
+  .ctl input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line-strong);border-radius:2px;}
+  .ctl input[type=range]::-moz-range-track{height:3px;background:var(--line-strong);border-radius:2px;}
+  .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;background:var(--heat);margin-top:-6px;border:none;}
+  .ctl input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--heat);border:none;}
+  .ctl .hint{font-size:0.73rem;color:var(--ink-3);margin-top:4px;line-height:1.35;}
+  .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);}
+  .results > div{background:var(--surface-2);padding:15px 17px;}
+  .results .k{font-family:"Bricolage Grotesque",sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px;}
+  .results .v{font-family:"JetBrains Mono",monospace;font-size:1.2rem;font-weight:700;color:var(--ink);display:block;line-height:1.15;}
+  .results .v small{font-size:0.68rem;font-weight:400;color:var(--ink-3);}
+  #verdict{padding:15px 20px;border-top:1px solid var(--line);font-size:0.89rem;line-height:1.5;}
+
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px;}
+  .opt{background:var(--surface);padding:20px 18px;display:flex;flex-direction:column;}
+  .opt h3{margin-bottom:3px;}
+  .opt .tag{font-family:"JetBrains Mono",monospace;font-size:0.72rem;color:var(--ink-3);margin-bottom:14px;}
+  .opt p{font-size:0.87rem;margin-bottom:11px;}
+  .opt .last{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);}
+
+  .gates{counter-reset:g;}
+  .gate{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);}
+  .gate:first-child{border-top:1px solid var(--line);}
+  .gate .no{
+    font-family:"JetBrains Mono",monospace;font-size:0.82rem;font-weight:700;
+    color:var(--surface);background:var(--ink);width:30px;height:30px;
+    display:grid;place-items:center;border-radius:50%;
+  }
+  .gate h3{font-size:1rem;margin-bottom:4px;}
+  .gate p{font-size:0.89rem;margin:0;color:var(--ink-2);}
+  .gate .kill{display:block;margin-top:7px;font-family:"JetBrains Mono",monospace;font-size:0.8rem;color:var(--crit);}
+
+  .danger{border:2px solid var(--crit);background:var(--surface);padding:20px;margin:26px 0;}
+  .danger h3{color:var(--crit);display:flex;align-items:center;gap:9px;}
+  .danger p:last-child{margin-bottom:0;}
+
+  .callout{border-left:3px solid var(--heat);background:var(--surface);padding:18px 20px;margin:24px 0;}
+  .callout h3{color:var(--heat);}
+  .callout p:last-child{margin-bottom:0;}
+
+  ul.tight{margin:0 0 15px;padding-left:1.15em;}
+  ul.tight li{margin-bottom:9px;}
+  ul.tight li::marker{color:var(--ink-3);}
+
+  .season{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px;}
+  .season > div{background:var(--surface);padding:18px;}
+  .season .mon{font-family:"JetBrains Mono",monospace;font-size:0.76rem;color:var(--ink-3);letter-spacing:0.04em;}
+
+  /* engineering drawings */
+  .dwg svg{display:block;width:100%;height:auto;}
+  .dwg.d1 svg{min-width:560px;}
+  .dwg.d2 svg{min-width:620px;}
+  .dwg.d3 svg{min-width:540px;}
+  .hatchline{stroke:var(--ink-3);stroke-width:0.7;}
+  .part{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.3;}
+  .part-l{fill:none;stroke:var(--ink);stroke-width:1.3;}
+  .thin{fill:none;stroke:var(--ink-2);stroke-width:0.9;}
+  .water-f{fill:var(--water);opacity:0.15;}
+  .water-l{stroke:var(--water);stroke-width:1.4;fill:none;}
+  .bub{fill:var(--water);opacity:0.5;}
+  .dim{stroke:var(--heat);stroke-width:0.8;fill:none;}
+  .dim-t{fill:var(--heat);font-family:"JetBrains Mono",monospace;font-size:10.5px;}
+  .ctr{stroke:var(--ink-3);stroke-width:0.6;stroke-dasharray:9 3 2 3;fill:none;}
+  .lead{stroke:var(--ink-3);stroke-width:0.7;fill:none;}
+  .lbl{fill:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:11.5px;font-weight:700;}
+  .lbl-s{fill:var(--ink-3);font-family:"JetBrains Mono",monospace;font-size:9.5px;}
+  .flow-a{stroke:var(--heat);stroke-width:2;fill:none;}
+  .flow-t{fill:var(--heat);font-family:"JetBrains Mono",monospace;font-size:10px;}
+
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px;}
+  .specs > div{background:var(--surface-2);padding:14px 16px;}
+  .specs .k{font-family:"Bricolage Grotesque",sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:4px;}
+  .specs .v{font-family:"JetBrains Mono",monospace;font-size:1.05rem;font-weight:700;color:var(--ink);display:block;}
+  .specs .v small{font-size:0.68rem;font-weight:400;color:var(--ink-3);display:block;margin-top:2px;line-height:1.3;}
+
+  footer{border-top:1px solid var(--line-strong);margin-top:54px;padding-top:22px;font-size:0.8rem;color:var(--ink-3);max-width:70ch;}
+  @media (max-width:560px){ .gate{grid-template-columns:34px 1fr;gap:12px;} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+
+<div class="shell">
+
+<header class="top">
+  <p class="eyebrow">Design brief &amp; proof-of-concept protocol</p>
+  <h1>Wet Scrubber Helmet Attachment</h1>
+  <p class="lede">A detachable water-medium air filtration unit for motorcycle helmets, aimed at Indian urban riders. The physics supports the idea better than expected — the hard problems are mass, airflow and biology, not filtration.</p>
+</header>
+
+<section>
+  <div class="prose">
+    <h2>The premise holds up</h2>
+    <p>The instinct to doubt water as a fine-particle filter turns out to be wrong. Published wet-scrubber work reports PM2.5 removal well beyond your 40% target:</p>
+  </div>
+
+  <div class="keyfacts">
+    <div><span class="v w">75–99%</span><span class="k">PM2.5 removal, spray-bubbler scrubber</span></div>
+    <div><span class="v w">95–99%</span><span class="k">Multi-stage bubble column, 0.1–100 µm particles</span></div>
+    <div><span class="v w">87.3%</span><span class="k">Average, wet scrubber at 9.03 L/m³ liquid-to-air ratio</span></div>
+    <div><span class="v h">40%</span><span class="k">Your stated target — conservative against this</span></div>
+  </div>
+
+  <div class="prose">
+    <p>So the question isn't <em>whether</em> water can scrub fine particles. It's whether it can do so at the airflow a human needs to breathe, inside a mass budget you can wear. That's where the design tension sits, because the literature is explicit about what drives efficiency up: <strong>lower gas velocity, greater liquid depth, smaller bubbles, higher liquid-to-air ratio.</strong> Every one of those pushes toward a bigger, heavier, slower device — and a helmet wants the opposite.</p>
+  </div>
+
+  <div class="callout prose">
+    <h3>Reframe worth considering</h3>
+    <p>Water's real edge over a HEPA cartridge isn't efficiency, it's <strong>zero consumables</strong>. Indian urban air carries a heavy coarse-dust load that blinds a fine filter in weeks, and replacement cartridges are a recurring cost and supply problem. A water stage you rinse and refill costs nothing per use, and protects a small downstream fine filter so it lasts many times longer. Pitch it as a washable pre-stage plus polish filter, not as a HEPA replacement.</p>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>Sizing: the real constraint</h2>
+    <p>Breathing air is the binding number. NIOSH requires <strong>170 L/min</strong> for a loose-fitting powered respirator hood and <strong>115 L/min</strong> for tight-fitting — the flow isn't for your lungs, it's to flush exhaled CO₂ out of the enclosed volume. Under-supply it and you rebreathe your own CO₂, which is a far more immediate hazard than the PM2.5 you are filtering.</p>
+    <p>A bubble column sized for that flow needs cross-sectional area to keep gas velocity in the bubbly regime. Work the geometry and the mass problem appears immediately.</p>
+  </div>
+
+  <div class="tool">
+    <div class="controls">
+      <div class="ctl">
+        <label for="q">Delivered airflow <output id="o-q">60 L/min</output></label>
+        <input type="range" id="q" min="20" max="200" step="5" value="60">
+        <p class="hint">170 = loose hood · 115 = tight-fitting · 40–60 = nose-cup inside helmet</p>
+      </div>
+      <div class="ctl">
+        <label for="u">Gas velocity <output id="o-u">0.15 m/s</output></label>
+        <input type="range" id="u" min="5" max="40" step="1" value="15">
+        <p class="hint">Lower = better capture, bigger column. Bubbly regime is 0.05–0.20.</p>
+      </div>
+      <div class="ctl">
+        <label for="h">Water depth <output id="o-h">80 mm</output></label>
+        <input type="range" id="h" min="20" max="200" step="5" value="80">
+        <p class="hint">Deeper = longer contact = better capture, more pumping work.</p>
+      </div>
+      <div class="ctl">
+        <label for="t">Ride time per charge <output id="o-t">4 h</output></label>
+        <input type="range" id="t" min="1" max="12" step="1" value="4">
+        <p class="hint">Sizes the battery.</p>
+      </div>
+    </div>
+    <div class="results">
+      <div><span class="k">Column dia.</span><span class="v" id="r-d">—</span></div>
+      <div><span class="k">Water volume</span><span class="v" id="r-v">—</span></div>
+      <div><span class="k">Wet mass</span><span class="v" id="r-m">—</span></div>
+      <div><span class="k">Pressure drop</span><span class="v" id="r-p">—</span></div>
+      <div><span class="k">Blower power</span><span class="v" id="r-w">—</span></div>
+      <div><span class="k">Battery</span><span class="v" id="r-b">—</span></div>
+    </div>
+    <div id="verdict"></div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;">
+    <p>Two readings worth taking from that. At a full <strong>170 L/min you are carrying roughly 1.5 kg of water</strong> in a 15 cm column — a small backpack, not a helmet accessory. Drop to <strong>40–60 L/min by feeding a nose-and-mouth cup inside the helmet</strong> instead of flooding the whole shell, and it falls to around 350–530 g in a 7–9 cm column, which is genuinely wearable.</p>
+    <p>That single decision — cup versus full-shell — changes the product more than any other choice on this page.</p>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>Architecture</h2>
+    <p>The water, pump, blower and battery mount <strong>on the body or the bike, never on the helmet.</strong> This is not a packaging preference, it is three separate hard requirements at once.</p>
+    <ul class="tight">
+      <li><strong>Head mass.</strong> Added weight on a helmet raises neck loading and rotational injury risk in a crash. A helmet is 1.2–1.6 kg; adding several hundred grams of sloshing liquid at an offset is the wrong direction.</li>
+      <li><strong>Certification.</strong> Indian helmets must carry BIS/ISI marking to IS 4151. Drilling, bonding or bracketing anything to the shell voids that certification and the helmet's crash performance with it.</li>
+      <li><strong>Snag risk.</strong> Protrusions catch on impact and transmit rotational force to the neck.</li>
+    </ul>
+    <p>Route a single lightweight hose to the helmet, entering through the existing chin vent or under the bottom edge. Nothing is drilled. The only in-helmet part is a soft diffuser.</p>
+  </div>
+
+  <figure class="panel flow scroll">
+    <p class="fig-title">Flow path</p>
+    <p class="fig-sub">Everything heavy stays below the neck</p>
+    <svg viewBox="0 0 980 230" role="img" aria-label="Flow diagram: ambient air enters a coarse pre-screen, then a blower, then the water scrubber stage, then a demister, then a polish filter, then passes through a breakaway coupling and hose to a diffuser inside the helmet.">
+      <rect class="f-zone" x="6" y="14" width="700" height="172" rx="3"/>
+      <text class="f-zlbl" x="18" y="34">BODY OR BIKE MOUNTED</text>
+      <rect class="f-zone" x="722" y="14" width="250" height="172" rx="3"/>
+      <text class="f-zlbl" x="734" y="34">IN HELMET</text>
+
+      <rect class="f-box" x="20" y="60" width="104" height="80" rx="2"/>
+      <text class="f-lbl" x="32" y="90">PRE-SCREEN</text>
+      <text class="f-sub" x="32" y="108">insects, grit</text>
+      <text class="f-sub" x="32" y="122">washable mesh</text>
+
+      <rect class="f-box" x="150" y="60" width="104" height="80" rx="2"/>
+      <text class="f-lbl" x="162" y="90">BLOWER</text>
+      <text class="f-sub" x="162" y="108">12 V centrifugal</text>
+      <text class="f-sub" x="162" y="122">speed-controlled</text>
+
+      <rect class="f-box-w" x="280" y="60" width="124" height="80" rx="2"/>
+      <text class="f-lbl" x="292" y="90">WATER STAGE</text>
+      <text class="f-sub" x="292" y="108">the scrubber</text>
+      <text class="f-sub" x="292" y="122">baffled, drainable</text>
+
+      <rect class="f-box-c" x="430" y="60" width="110" height="80" rx="2"/>
+      <text class="f-lbl" x="442" y="90">DEMISTER</text>
+      <text class="f-sub" x="442" y="108">stops droplet</text>
+      <text class="f-sub" x="442" y="122">carryover</text>
+
+      <rect class="f-box" x="566" y="60" width="118" height="80" rx="2"/>
+      <text class="f-lbl" x="578" y="90">POLISH FILTER</text>
+      <text class="f-sub" x="578" y="108">small HEPA pad</text>
+      <text class="f-sub" x="578" y="122">rarely replaced</text>
+
+      <rect class="f-box-c" x="736" y="60" width="96" height="80" rx="2"/>
+      <text class="f-lbl" x="748" y="90">BREAKAWAY</text>
+      <text class="f-sub" x="748" y="108">magnetic</text>
+      <text class="f-sub" x="748" y="122">quick-release</text>
+
+      <rect class="f-box" x="858" y="60" width="100" height="80" rx="2"/>
+      <text class="f-lbl" x="870" y="90">DIFFUSER</text>
+      <text class="f-sub" x="870" y="108">visor sweep,</text>
+      <text class="f-sub" x="870" y="122">then nose cup</text>
+
+      <g class="f-arrow">
+        <path d="M124 100 L146 100"/><path d="M138 95 L148 100 L138 105 Z" fill="var(--line-strong)"/>
+        <path d="M254 100 L276 100"/><path d="M268 95 L278 100 L268 105 Z" fill="var(--line-strong)"/>
+        <path d="M404 100 L426 100"/><path d="M418 95 L428 100 L418 105 Z" fill="var(--line-strong)"/>
+        <path d="M540 100 L562 100"/><path d="M554 95 L564 100 L554 105 Z" fill="var(--line-strong)"/>
+        <path d="M684 100 L732 100"/><path d="M724 95 L734 100 L724 105 Z" fill="var(--line-strong)"/>
+        <path d="M832 100 L854 100"/><path d="M846 95 L856 100 L846 105 Z" fill="var(--line-strong)"/>
+      </g>
+      <text class="f-sub" x="2" y="104" text-anchor="start">AIR →</text>
+      <text class="f-sub" x="690" y="90">hose</text>
+    </svg>
+    <figcaption>The demister and the breakaway coupling are the two components most likely to be skipped in a first build and most likely to cause injury if they are. Neither is optional.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2 class="prose">Three water stages worth testing</h2>
+  <p class="prose">Build all three as swappable cartridges on the same rig so you can compare them on identical air.</p>
+
+  <div class="opts">
+    <div class="opt">
+      <h3>A · Bubble column</h3>
+      <p class="tag">air stone → water column</p>
+      <p>Air forced through a diffuser into standing water. This is the configuration the published efficiency figures come from, so it is your benchmark.</p>
+      <p><strong>Risks:</strong> heaviest option, sloshes when the bike leans, and has an open liquid surface — droplet carryover into the breathing line is a real possibility. Needs baffles and a demister.</p>
+      <p class="last"><span class="chip good">Best capture</span> <span class="chip crit">Worst ergonomics</span></p>
+    </div>
+    <div class="opt">
+      <h3>B · Wetted media</h3>
+      <p class="tag">damp cellulose honeycomb</p>
+      <p>Air through a damp evaporative-cooler pad. Water is held by capillary action, so there is no free surface — no sloshing, no carryover, far lower pressure drop, and it cools the air by evaporation.</p>
+      <p><strong>Risks:</strong> lower particle capture than a bubble column, and the cooling becomes useless in humid weather.</p>
+      <p class="last"><span class="chip good">Most rideable</span> <span class="chip warn">Lower capture</span></p>
+    </div>
+    <div class="opt">
+      <h3>C · Venturi / spray</h3>
+      <p class="tag">water injected into airstream</p>
+      <p>Water atomised into a throat where air velocity is highest. Industrially this is the high-efficiency option for fine particles, and the literature's best numbers use fine droplets.</p>
+      <p><strong>Risks:</strong> needs a pump and nozzle, highest complexity, highest carryover risk, and nozzle clogging from the very dust you are capturing.</p>
+      <p class="last"><span class="chip warn">Highest ceiling</span> <span class="chip crit">Most complex</span></p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:24px;">
+    <p>If you want one prediction to test: <strong>B will lose on paper and win on the road.</strong> Sloshing and droplet carryover are what will actually stop a bubble column working on a leaning motorcycle, and neither shows up on a bench.</p>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>Physical design</h2>
+    <p>Dimensioned for the <strong>60 L/min nose-cup configuration</strong> — the one the sizing calculator says is actually wearable. The housing is common to all three cartridge types, so the water stage swaps without rebuilding anything around it.</p>
+  </div>
+
+  <div class="specs">
+    <div><span class="k">Cartridge</span><span class="v">⌀100 × 220</span><span class="v"><small>mm, clear acrylic tube</small></span></div>
+    <div><span class="k">Fill volume</span><span class="v">555 mL</span><span class="v"><small>to MAX line, 80 mm depth</small></span></div>
+    <div><span class="k">Wet mass</span><span class="v">~690 g</span><span class="v"><small>cartridge filled, with vessel</small></span></div>
+    <div><span class="k">Pack</span><span class="v">240×170×95</span><span class="v"><small>mm, lumbar-worn</small></span></div>
+    <div><span class="k">Lean tolerance</span><span class="v">35°</span><span class="v"><small>before water reaches demister</small></span></div>
+    <div><span class="k">Hose</span><span class="v">⌀16 ID</span><span class="v"><small>5 m/s at 60 L/min</small></span></div>
+  </div>
+
+  <figure class="panel dwg d1 scroll" style="margin-top:28px;">
+    <p class="fig-title">Drawing 1 — Scrubber cartridge, section</p>
+    <p class="fig-sub">Bubble-column variant. All dimensions mm.</p>
+    <svg viewBox="0 0 600 505" role="img" aria-label="Sectional drawing of the scrubber cartridge: a 100 mm diameter by 220 mm tall cylinder with, from bottom, a 15 mm bottom cap, 20 mm inlet plenum, 5 mm diffuser plate, 80 mm water column, 50 mm freeboard, 25 mm demister pack and 25 mm outlet plenum.">
+      <defs>
+        <pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path class="hatchline" d="M0,0 L0,7"/>
+        </pattern>
+      </defs>
+
+      <line class="ctr" x1="280" y1="42" x2="280" y2="432"/>
+
+      <!-- outer walls, sectioned -->
+      <rect x="200" y="60" width="5" height="352" fill="url(#hx)" stroke="var(--ink)" stroke-width="1.3"/>
+      <rect x="355" y="60" width="5" height="352" fill="url(#hx)" stroke="var(--ink)" stroke-width="1.3"/>
+
+      <!-- bottom cap -->
+      <rect x="200" y="388" width="160" height="24" fill="url(#hx)" stroke="var(--ink)" stroke-width="1.3"/>
+      <!-- top cap -->
+      <rect x="200" y="60" width="160" height="14" fill="url(#hx)" stroke="var(--ink)" stroke-width="1.3"/>
+
+      <!-- water -->
+      <rect class="water-f" x="205" y="220" width="150" height="128"/>
+      <line class="water-l" x1="205" y1="220" x2="355" y2="220"/>
+      <g class="bub">
+        <circle cx="228" cy="330" r="3"/><circle cx="252" cy="306" r="4"/><circle cx="276" cy="322" r="3"/>
+        <circle cx="300" cy="294" r="4"/><circle cx="324" cy="332" r="3"/><circle cx="240" cy="268" r="4"/>
+        <circle cx="288" cy="252" r="3"/><circle cx="336" cy="276" r="4"/><circle cx="262" cy="236" r="3"/>
+        <circle cx="312" cy="230" r="3"/><circle cx="216" cy="292" r="3"/><circle cx="344" cy="246" r="3"/>
+      </g>
+
+      <!-- diffuser plate -->
+      <rect class="part" x="205" y="340" width="150" height="8"/>
+      <g class="thin">
+        <path d="M215 340 L215 348"/><path d="M235 340 L235 348"/><path d="M255 340 L255 348"/>
+        <path d="M275 340 L275 348"/><path d="M295 340 L295 348"/><path d="M315 340 L315 348"/>
+        <path d="M335 340 L335 348"/><path d="M345 340 L345 348"/>
+      </g>
+
+      <!-- demister pack -->
+      <rect class="part" x="205" y="100" width="150" height="40"/>
+      <g class="thin">
+        <path d="M205 110 Q225 102 245 110 T285 110 T325 110 T355 110"/>
+        <path d="M205 120 Q225 112 245 120 T285 120 T325 120 T355 120"/>
+        <path d="M205 130 Q225 122 245 130 T285 130 T325 130 T355 130"/>
+      </g>
+
+      <!-- ports -->
+      <rect class="part" x="160" y="362" width="45" height="18"/>
+      <rect class="part" x="355" y="74" width="45" height="18"/>
+      <!-- drain -->
+      <rect class="part" x="264" y="412" width="32" height="14"/>
+
+      <!-- flow arrows -->
+      <g class="flow-a">
+        <path d="M128 371 L156 371"/><path d="M148 366 L158 371 L148 376 Z" fill="var(--heat)"/>
+        <path d="M404 83 L434 83"/><path d="M426 78 L436 83 L426 88 Z" fill="var(--heat)"/>
+      </g>
+      <text class="flow-t" x="112" y="362">IN</text>
+      <text class="flow-t" x="430" y="74">OUT</text>
+
+      <!-- left labels -->
+      <g class="lead">
+        <path d="M196 67 L150 67 L112 67"/>
+        <path d="M196 120 L150 120 L112 120"/>
+        <path d="M196 180 L150 180 L112 180"/>
+        <path d="M196 284 L150 284 L112 284"/>
+        <path d="M203 344 L150 344 L112 344"/>
+        <path d="M278 426 L278 452 L240 452"/>
+      </g>
+      <text class="lbl" x="18" y="64">BAYONET CAP</text>
+      <text class="lbl-s" x="18" y="77">O-ring, lifts out</text>
+      <text class="lbl" x="18" y="117">DEMISTER PACK</text>
+      <text class="lbl-s" x="18" y="130">PP mesh, removable</text>
+      <text class="lbl" x="18" y="177">FREEBOARD</text>
+      <text class="lbl-s" x="18" y="190">droplet disengagement</text>
+      <text class="lbl" x="18" y="281">WATER COLUMN</text>
+      <text class="lbl-s" x="18" y="294">MAX line at 80 mm</text>
+      <text class="lbl" x="18" y="341">DIFFUSER PLATE</text>
+      <text class="lbl-s" x="18" y="354">⌀0.8 holes @ 6 pitch</text>
+      <text class="lbl" x="118" y="456">DRAIN PLUG</text>
+
+      <!-- vertical dimensions -->
+      <g class="dim">
+        <path d="M368 100 L392 100 M368 140 L392 140 M386 100 L386 140"/>
+        <path d="M382 104 L386 98 L390 104 Z" fill="var(--heat)"/>
+        <path d="M382 136 L386 142 L390 136 Z" fill="var(--heat)"/>
+        <path d="M368 140 L392 140 M368 220 L392 220 M386 140 L386 220"/>
+        <path d="M382 144 L386 138 L390 144 Z" fill="var(--heat)"/>
+        <path d="M382 216 L386 222 L390 216 Z" fill="var(--heat)"/>
+        <path d="M368 220 L392 220 M368 348 L392 348 M386 220 L386 348"/>
+        <path d="M382 224 L386 218 L390 224 Z" fill="var(--heat)"/>
+        <path d="M382 344 L386 350 L390 344 Z" fill="var(--heat)"/>
+        <path d="M368 60 L470 60 M368 412 L470 412 M464 60 L464 412"/>
+        <path d="M460 64 L464 58 L468 64 Z" fill="var(--heat)"/>
+        <path d="M460 408 L464 414 L468 408 Z" fill="var(--heat)"/>
+      </g>
+      <text class="dim-t" x="396" y="124">25</text>
+      <text class="dim-t" x="396" y="184">50</text>
+      <text class="dim-t" x="396" y="288">80</text>
+      <text class="dim-t" x="474" y="240">220</text>
+
+      <!-- horizontal dimensions -->
+      <g class="dim">
+        <path d="M200 420 L200 478 M360 420 L360 478 M200 472 L360 472"/>
+        <path d="M204 468 L198 472 L204 476 Z" fill="var(--heat)"/>
+        <path d="M356 468 L362 472 L356 476 Z" fill="var(--heat)"/>
+        <path d="M205 420 L205 460 M355 420 L355 460 M205 454 L355 454"/>
+        <path d="M209 450 L203 454 L209 458 Z" fill="var(--heat)"/>
+        <path d="M351 450 L357 454 L351 458 Z" fill="var(--heat)"/>
+      </g>
+      <text class="dim-t" x="252" y="468">⌀100</text>
+      <text class="dim-t" x="256" y="450">⌀94</text>
+      <text class="lbl-s" x="200" y="496">wall 3 mm · acrylic tube, standard stock size</text>
+    </svg>
+    <figcaption>The 50 mm freeboard is the part most likely to be trimmed to save height and the part that will cause liquid carryover if you do. Demister face velocity at 60 L/min is 0.14 m/s against a Souders–Brown flooding limit of about 3.1 m/s — a 20× margin, so the pack separates droplets rather than re-entraining them.</figcaption>
+  </figure>
+
+  <div class="prose" style="margin-top:30px;">
+    <h3>Why 50 mm of freeboard and 35° of lean</h3>
+    <p>Tilt the cartridge and the water surface tilts with it, rising on the low side by <code>(D/2)·tan θ</code>. With a 94 mm bore that is 17 mm at 20° and 33 mm at 35° — so at 35° the surface has climbed to 113 mm, still 17 mm clear of the demister. Beyond that, water touches the mesh and gets carried into the breathing line.</p>
+    <p>In a properly banked turn this matters less than instinct suggests, because rider, bike and apparent gravity all lean together. The cases that actually bite are <strong>braking surge, potholes, and the side stand</strong> — a bike parked on its stand sits at 10–15° for hours. Hence the drain plug, and hence the instruction to empty it when you park.</p>
+  </div>
+
+  <figure class="panel dwg d2 scroll" style="margin-top:28px;">
+    <p class="fig-title">Drawing 2 — Pack layout</p>
+    <p class="fig-sub">Plan and front elevation. Lumbar-worn, 240 × 170 × 95 mm.</p>
+    <svg viewBox="0 0 660 330" role="img" aria-label="Plan and front elevation of the waist pack showing the cylindrical cartridge, blower, battery and controller arranged inside a 240 by 170 by 95 millimetre enclosure.">
+      <text class="lbl" x="20" y="22">PLAN</text>
+      <rect class="part" x="20" y="36" width="288" height="204" rx="5"/>
+      <circle class="part" cx="94" cy="138" r="60"/>
+      <circle class="ctr" cx="94" cy="138" r="0.5"/>
+      <line class="ctr" x1="24" y1="138" x2="164" y2="138"/>
+      <line class="ctr" x1="94" y1="68" x2="94" y2="208"/>
+      <text class="lbl-s" x="68" y="142">CARTRIDGE</text>
+      <rect class="part" x="178" y="56" width="110" height="72" rx="3"/>
+      <text class="lbl-s" x="196" y="96">BLOWER</text>
+      <rect class="part" x="178" y="144" width="110" height="52" rx="3"/>
+      <text class="lbl-s" x="198" y="174">BATTERY 3S</text>
+      <rect class="part" x="178" y="206" width="110" height="26" rx="3"/>
+      <text class="lbl-s" x="196" y="223">CONTROLLER</text>
+      <g class="dim">
+        <path d="M20 250 L20 272 M308 250 L308 272 M20 266 L308 266"/>
+        <path d="M24 262 L18 266 L24 270 Z" fill="var(--heat)"/>
+        <path d="M304 262 L310 266 L304 270 Z" fill="var(--heat)"/>
+        <path d="M320 36 L344 36 M320 240 L344 240 M338 36 L338 240"/>
+        <path d="M334 40 L338 34 L342 40 Z" fill="var(--heat)"/>
+        <path d="M334 236 L338 242 L342 236 Z" fill="var(--heat)"/>
+      </g>
+      <text class="dim-t" x="148" y="262">240</text>
+      <text class="dim-t" x="348" y="142">170</text>
+
+      <text class="lbl" x="400" y="22">FRONT</text>
+      <rect class="part" x="400" y="36" width="114" height="204" rx="5"/>
+      <rect class="part-l" x="416" y="52" width="82" height="178"/>
+      <text class="lbl-s" x="424" y="130">CARTRIDGE</text>
+      <text class="lbl-s" x="424" y="144">⌀100 × 220</text>
+      <g class="lead"><path d="M498 70 L540 70 L560 70"/></g>
+      <text class="lbl-s" x="544" y="60">hose exit,</text>
+      <text class="lbl-s" x="544" y="72">left shoulder</text>
+      <g class="dim">
+        <path d="M400 250 L400 272 M514 250 L514 272 M400 266 L514 266"/>
+        <path d="M404 262 L398 266 L404 270 Z" fill="var(--heat)"/>
+        <path d="M510 262 L516 266 L510 270 Z" fill="var(--heat)"/>
+      </g>
+      <text class="dim-t" x="444" y="262">95</text>
+      <path class="thin" d="M400 240 L400 262 M514 240 L514 262"/>
+      <text class="lbl-s" x="400" y="300">Belt loops on the rear face. Cartridge vertical</text>
+      <text class="lbl-s" x="400" y="314">in use — the orientation the drawing assumes.</text>
+      <text class="lbl-s" x="20" y="300">Drain plug faces down and outward so the</text>
+      <text class="lbl-s" x="20" y="314">cartridge empties without removing the pack.</text>
+    </svg>
+  </figure>
+
+  <figure class="panel dwg d3 scroll" style="margin-top:28px;">
+    <p class="fig-title">Drawing 3 — Helmet interface</p>
+    <p class="fig-sub">No modification to the shell. The diffuser replaces the stock breath deflector.</p>
+    <svg viewBox="0 0 580 380" role="img" aria-label="Side section of a full-face helmet showing the hose entering at the chin vent, a diffuser replacing the stock breath deflector, airflow split between a loose nose cup and a sweep across the inside of the visor.">
+      <!-- helmet shell -->
+      <path class="part" d="M120 230 C120 120 190 58 290 58 C390 58 452 122 452 222 L452 258 C452 276 440 288 420 290 L360 296 L352 330 C350 344 338 352 322 352 L186 352 C150 352 126 330 122 296 Z"/>
+      <!-- visor opening -->
+      <path class="thin" d="M232 150 C300 138 392 146 440 164 L440 214 C390 206 300 200 236 208 Z" fill="var(--surface)"/>
+      <!-- head -->
+      <circle class="thin" cx="286" cy="186" r="74" fill="none"/>
+      <path class="thin" d="M300 190 L322 208 L300 214"/>
+      <path class="thin" d="M286 244 C300 252 316 250 324 242"/>
+      <text class="lbl-s" x="238" y="130">head</text>
+
+      <!-- nose cup -->
+      <path class="part" d="M296 200 C332 198 350 214 350 236 C350 258 330 272 300 268 C288 262 286 220 296 200 Z"/>
+      <text class="lbl-s" x="300" y="240">cup</text>
+
+      <!-- hose + entry -->
+      <path class="part-l" d="M196 342 C230 346 268 320 300 294" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.35"/>
+      <path class="part-l" d="M196 342 C230 346 268 320 300 294"/>
+      <circle class="part" cx="192" cy="342" r="10"/>
+
+      <!-- flow arrows -->
+      <g class="flow-a">
+        <path d="M322 258 C344 254 354 240 356 224"/>
+        <path d="M351 230 L357 219 L361 231 Z" fill="var(--heat)"/>
+        <path d="M330 232 C368 214 404 196 428 188"/>
+        <path d="M421 183 L432 187 L423 194 Z" fill="var(--heat)"/>
+      </g>
+      <text class="flow-t" x="366" y="258">70% breathe</text>
+      <text class="flow-t" x="380" y="176">30% visor sweep</text>
+
+      <g class="lead">
+        <path d="M182 342 L140 348 L96 348"/>
+        <path d="M312 282 L300 312 L250 316"/>
+        <path d="M350 212 L400 118 L430 118"/>
+      </g>
+      <text class="lbl" x="18" y="344">BREAKAWAY</text>
+      <text class="lbl-s" x="18" y="358">magnetic, parts at ~8 N</text>
+      <text class="lbl" x="106" y="320">DIFFUSER</text>
+      <text class="lbl-s" x="106" y="332">clips to stock deflector mount</text>
+      <text class="lbl" x="434" y="114">VISOR</text>
+      <text class="lbl-s" x="434" y="126">warm dry air defogs</text>
+      <text class="lbl-s" x="120" y="372">Shell is unmodified — hose enters through the existing chin vent aperture.</text>
+    </svg>
+    <figcaption>Nearly every full-face helmet ships with a removable breath deflector held by a clip or friction channel. That is your mounting point: a reversible, tool-free, certification-safe interface that required no design work from you.</figcaption>
+  </figure>
+
+  <div class="danger">
+    <h3>The cup must not seal</h3>
+    <p>Build the nose cup <strong>loose, with a deliberate passive air path around its edge.</strong> A sealed cup becomes a tight-fitting respirator — which brings fit-testing obligations, and far worse, means that if the blower stops, stalls or the battery dies, the rider is sealed into a dead-end volume at 60 km/h.</p>
+    <p>Design it to fail open. The cup creates a positive-pressure clean zone in front of the nose and mouth when the blower runs, and becomes an inert piece of soft plastic when it doesn't. That costs you some filtration efficiency at the edges and buys you the ability to ship the product.</p>
+  </div>
+
+  <figure class="panel scroll" style="margin-top:28px;">
+    <table>
+      <caption>Part list with materials and method, prototype versus production.</caption>
+      <thead><tr><th>Part</th><th class="n">Size mm</th><th>Prototype</th><th>Production</th></tr></thead>
+      <tbody>
+        <tr><td>Cartridge body</td><td class="n">⌀100×220</td><td>Clear acrylic tube, standard stock — you need to <em>see</em> the bubbling and any carryover</td><td>Moulded PP with a clear window retained for level</td></tr>
+        <tr><td>Top cap</td><td class="n">⌀110×14</td><td>3D printed PETG, bayonet lugs, O-ring groove</td><td>Moulded PP, TPE seal overmoulded</td></tr>
+        <tr><td>Bottom cap</td><td class="n">⌀110×15</td><td>3D printed PETG, threaded, carries inlet port</td><td>Moulded PP</td></tr>
+        <tr><td>Diffuser plate</td><td class="n">⌀94×5</td><td>Printed plate, ⌀0.8 holes at 6 mm pitch — or an aquarium air stone for the first test</td><td>Moulded, or sintered porous PE</td></tr>
+        <tr><td>Demister pack</td><td class="n">⌀92×25</td><td>PP scouring pad, cut to a disc, clipped into the top cap</td><td>Knitted PP mesh pad</td></tr>
+        <tr><td>Seals</td><td class="n">—</td><td>Standard nitrile O-rings</td><td>Overmoulded TPE</td></tr>
+        <tr><td>Drain plug</td><td class="n">⌀12</td><td>Silicone bung, captive on a lanyard</td><td>Quarter-turn valve</td></tr>
+        <tr><td>Pack shell</td><td class="n">240×170×95</td><td>Printed in sections, or an off-the-shelf lumbar pack gutted and fitted</td><td>Moulded shell in a fabric carrier</td></tr>
+        <tr><td>Hose</td><td class="n">⌀16 ID</td><td>Silicone or lightweight CPAP hose</td><td>Reinforced TPE, crush-resistant</td></tr>
+        <tr><td>Breakaway</td><td class="n">⌀22</td><td>Magnetic coupling, release force measured and documented</td><td>Same, qualified to a stated force</td></tr>
+        <tr><td>Diffuser + cup</td><td class="n">—</td><td>Printed shell, soft silicone cup cast or printed in TPU</td><td>Moulded TPE, sized per helmet family</td></tr>
+        <tr><td>Heater element</td><td class="n">⌀25×40</td><td>60 W PTC element through the bottom cap, SSR and thermocouple on the bench</td><td>Self-regulating PTC, overmoulded, independent thermal cutoff</td></tr>
+        <tr><td>RH / temp sensor</td><td class="n">—</td><td>SHT31 in the top cap, above the demister</td><td>SHT4x-class, potted into the top cap</td></tr>
+        <tr><td>Dry-cycle exhaust</td><td class="n">⌀12</td><td>Manual tee and bung upstream of the polish filter</td><td>Solenoid or bistable flap, open in phase 3 only</td></tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <div class="prose" style="margin-top:28px;">
+    <h3>Assembly, and the order that matters</h3>
+    <ul class="tight">
+      <li><strong>Every wetted surface must be reachable.</strong> Both caps come off, the demister lifts out, the diffuser plate unclips. No bonded joints anywhere water touches, no blind cavities, no dead legs. This is the biofilm requirement expressed as geometry — if you cannot get a brush to it, redesign it.</li>
+      <li><strong>Seal the cartridge, not the pack.</strong> The pack is fabric and vented; the cartridge and the electronics are each independently sealed. A leak then wets nothing that matters.</li>
+      <li><strong>Blower upstream of the water.</strong> Pushing air into the column keeps the blower dry. Pulling through it puts your motor downstream of a mist source.</li>
+      <li><strong>Drain plug at the lowest point, facing out.</strong> If emptying the cartridge means taking the pack off, nobody will do it daily, and the biofilm problem returns by the back door.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>Proof of concept</h2>
+    <p>Build the bench rig before anything touches a helmet. It costs about ₹16,000 and answers the questions that can kill the project, in the order they are most likely to kill it.</p>
+  </div>
+
+  <figure class="panel scroll">
+    <table>
+      <caption>Bill of materials — bench rig. Indian pricing, indicative.</caption>
+      <thead><tr><th>Item</th><th>Purpose</th><th class="n">Qty</th><th class="n">₹ approx</th></tr></thead>
+      <tbody>
+        <tr><td>Plantower PMS7003 PM sensor</td><td>PM1 / PM2.5 / PM10 upstream and downstream</td><td class="n">2</td><td class="n">3,000</td></tr>
+        <tr><td>Sensirion SCD41 (or MH-Z19C)</td><td>NDIR CO₂ — the safety gate, in-helmet</td><td class="n">1</td><td class="n">2,500</td></tr>
+        <tr><td>SHT31 / AHT20</td><td>Temperature and humidity, inlet and outlet</td><td class="n">2</td><td class="n">800</td></tr>
+        <tr><td>Differential pressure sensor</td><td>ΔP across the water stage</td><td class="n">1</td><td class="n">1,500</td></tr>
+        <tr><td>12 V centrifugal blower</td><td>Air mover, PWM speed control</td><td class="n">1</td><td class="n">1,200</td></tr>
+        <tr><td>ESP32 + microSD module</td><td>Logging, Wi-Fi readout</td><td class="n">1</td><td class="n">800</td></tr>
+        <tr><td>Acrylic tube, fittings, silicone hose</td><td>Ducting and swappable cartridges</td><td class="n">—</td><td class="n">2,000</td></tr>
+        <tr><td>Aquarium air stones, small pump</td><td>Stage A and Stage C</td><td class="n">—</td><td class="n">500</td></tr>
+        <tr><td>Evaporative cooler pad offcut</td><td>Stage B</td><td class="n">1</td><td class="n">300</td></tr>
+        <tr><td>Power bank / 12 V Li-ion pack</td><td>Supply</td><td class="n">1</td><td class="n">1,500</td></tr>
+        <tr><td>60 W PTC element, SSR, thermocouple</td><td>Sanitising cycle — pasteurise and dry</td><td class="n">1</td><td class="n">900</td></tr>
+        <tr><td>Dip slides, HPC / yeast-mould</td><td>Gate 7 — the only microbiological evidence you will have</td><td class="n">20</td><td class="n">1,200</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td></td><td class="n"></td><td class="n">₹16,200</td></tr></tfoot>
+    </table>
+  </figure>
+
+  <div class="danger">
+    <h3>Do this first or your data is worthless</h3>
+    <p><strong>Cross-calibrate the two PM sensors before you separate them.</strong> Run both sampling the same air for 30 minutes, log both, and fit the offset and gain between them. Low-cost laser scattering sensors vary unit to unit by more than the effect you are trying to measure. Skipping this step is the single most common reason DIY filter results are meaningless — you will measure sensor mismatch and call it efficiency.</p>
+  </div>
+
+  <div class="prose" style="margin-top:28px;">
+    <h3>Test protocol</h3>
+    <ul class="tight">
+      <li><strong>Challenge aerosol.</strong> Incense sticks in a sealed feed chamber are the usual low-cost PM2.5 proxy and are reliable enough for A/B comparison. If you want numbers comparable to published work, move to a nebulised NaCl aerosol — that is the standard respirator test challenge.</li>
+      <li><strong>Measure single-pass efficiency</strong> as η = 1 − (C_out / C_in), with the calibration correction applied, logging PM1 and PM2.5 separately. PM1 is the honest test; anything removes PM10.</li>
+      <li><strong>Sweep airflow</strong> at 20, 40, 60, 80, 100, 140 L/min for each cartridge. Expect efficiency to fall as flow rises — the shape of that curve is your core result.</li>
+      <li><strong>Sweep the variables the literature flags:</strong> water depth, bubble size (swap air stones), and a drop of surfactant to lower surface tension and produce finer bubbles.</li>
+      <li><strong>Run a control.</strong> A cut N95 or HEPA pad in the same duct at the same flows. You need to know what you are giving up.</li>
+      <li><strong>Weigh the carryover.</strong> Pre-weigh a dry filter paper downstream, run for 30 minutes, reweigh. Any measurable gain means liquid is reaching the breathing line.</li>
+    </ul>
+  </div>
+
+  <h3 class="prose" style="margin-top:30px;">Decision gates</h3>
+  <div class="gates">
+    <div class="gate">
+      <span class="no">1</span>
+      <div><h3>Does the water stage actually scrub?</h3>
+      <p>Single-pass PM2.5 efficiency at 60 L/min, bench rig, all three cartridges.</p>
+      <span class="kill">Kill / pivot if: below 40% for every configuration</span></div>
+    </div>
+    <div class="gate">
+      <span class="no">2</span>
+      <div><h3>Does liquid reach the breathing line?</h3>
+      <p>Carryover mass on the downstream filter paper, and visible misting in a clear duct section.</p>
+      <span class="kill">Stop before any helmet test if: any measurable carryover</span></div>
+    </div>
+    <div class="gate">
+      <span class="no">3</span>
+      <div><h3>Is CO₂ safe inside the helmet?</h3>
+      <p>Log in-helmet CO₂ for 30 minutes seated, then while walking. Ambient is ~420 ppm; workplace limits sit at 5,000 ppm, and cognitive effects appear well below that.</p>
+      <span class="kill">Raise airflow if: sustained above 2,000 ppm</span></div>
+    </div>
+    <div class="gate">
+      <span class="no">4</span>
+      <div><h3>Does the visor fog?</h3>
+      <p>You are deliberately adding humidity to an enclosed space in front of your eyes. Test across ambient humidity, and at the worst case: stationary, cold morning.</p>
+      <span class="kill">Needs a dry-bypass mode if: fogging below 60% ambient RH</span></div>
+    </div>
+    <div class="gate">
+      <span class="no">5</span>
+      <div><h3>Does it survive a leaning bike?</h3>
+      <p>Static lean test to 35° each way, then a slow parking-lot circuit. Watch for slosh-driven carryover and for the air path unporting.</p>
+      <span class="kill">Redesign if: carryover appears under lean</span></div>
+    </div>
+    <div class="gate">
+      <span class="no">6</span>
+      <div><h3>Does the sanitising cycle actually dry it?</h3>
+      <p>Weigh the cartridge bone-dry, then drained, then after a full cycle. Then let it sit closed for 20 minutes and read the internal RH — water trapped under the demister re-humidifies a sealed vessel, and a timer-driven cycle would never see it. Run it on all three cartridge types.</p>
+      <span class="kill">Redesign if: residual above 5 g, or RH rebounds past 70%</span></div>
+    </div>
+    <div class="gate">
+      <span class="no">7</span>
+      <div><h3>Does it actually suppress growth?</h3>
+      <p>The only gate that answers the question the cycle exists for. Run two identical cartridges on real road air for 30 days, one cycled nightly and one not. Dip-slide both weekly for heterotrophic plate count, and send day-30 samples for <em>Legionella</em> PCR at a NABL lab — ₹1,500–3,000 a sample. Sample the <strong>delivered air</strong> as well as the water: aerosol is the exposure route, not the reservoir.</p>
+      <span class="kill">Cycle has failed if: counts do not separate from the control by an order of magnitude</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="danger">
+    <h3>Biofilm — the risk most DIY builds miss</h3>
+    <p>A warm reservoir of standing water, aerated daily and stored damp, is close to an ideal culture environment. Aerosolised water from a contaminated reservoir is the transmission route for <em>Legionella</em>, and you would be breathing the output directly.</p>
+    <p>This is not a reason to abandon the design — it is a reason to engineer for it from the start. <strong>Drain and dry after every ride</strong>, make every wetted surface reachable for cleaning with no dead legs or blind cavities, use a demountable cartridge rather than a sealed tank, and consider a silver-ion insert. Treat a system that cannot be fully drained and dried as a failed design regardless of its filtration numbers.</p>
+    <p>But <strong>do not rely on the rider to do the drying.</strong> A daily maintenance ritual that protects against an invisible hazard is the first thing abandoned in week three. The next section makes it the machine's job instead.</p>
+  </div>
+
+  <div class="prose">
+    <h3>Other safety and legal points</h3>
+    <ul class="tight">
+      <li><strong>Breakaway coupling is mandatory.</strong> A hose tethering a rider's head to the bike is lethal in a separation. Use a magnetic quick-release that parts under a few newtons, and test the release force deliberately.</li>
+      <li><strong>Never modify the shell.</strong> No drilling, no adhesive brackets. BIS IS 4151 certification and the helmet's energy management both depend on an unmodified shell.</li>
+      <li><strong>Fuse and IP-rate the electrics.</strong> Water, a battery and a vehicle in monsoon conditions. Keep the pack sealed and separately fused.</li>
+      <li><strong>CO₂ is the acute hazard.</strong> PM2.5 harms you over years; inadequate ventilation impairs you on this ride. Keep the sensor in the production unit, not just the prototype.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>The self-sanitising cycle</h2>
+    <p>The proposal: run a heating cycle that pushes hot air through the wetted path, so the unit dries itself instead of waiting for the rider to do it. This is the right instinct, and it is the single change that moves biofilm from a <em>maintenance instruction</em> — which fails — to a <em>machine behaviour</em>, which doesn't. The physics supports it, with three corrections worth making before it goes into the design.</p>
+  </div>
+
+  <div class="keyfacts">
+    <div><span class="v w">~25 g</span><span class="k">Water left clinging after a bubble column is drained</span></div>
+    <div><span class="v h">~75 Wh</span><span class="k">Full pasteurise-and-dry cycle, bubble column</span></div>
+    <div><span class="v c">16 Wh</span><span class="k">A whole 4-hour ride — the cycle costs 4.6× that</span></div>
+    <div><span class="v h">38 g/h</span><span class="k">Heated drying rate at 50 W, independent of weather</span></div>
+  </div>
+
+  <div class="prose">
+    <h3>Correction 1 — heat is what makes it work in the monsoon</h3>
+    <p>It is tempting to skip the heater and simply run the blower overnight. Ambient air does carry water away, but only as much as the gap between its humidity and saturation allows, and that gap collapses exactly when you need it:</p>
+  </div>
+
+  <figure class="panel scroll">
+    <table>
+      <caption>Drying capacity of 60 L/min of air, assuming it leaves at 95% RH. Residual to remove: ~25 g.</caption>
+      <thead><tr><th>Condition</th><th class="n">Unheated</th><th class="n">Heated to 45 °C</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Summer morning, 40 °C / 20% RH</td><td class="n">155 g/h</td><td class="n">—</td><td>Dries itself for free. No heater needed.</td></tr>
+        <tr><td>Pollution season, 15 °C / 70% RH</td><td class="n">11 g/h</td><td class="n">130 g/h</td><td>Over 2 h unheated — and this is peak usage season</td></tr>
+        <tr><td>Monsoon, 30 °C / 90% RH</td><td class="n">6 g/h</td><td class="n">59 g/h</td><td>4 h+ unheated, and never reaches dry</td></tr>
+      </tbody>
+    </table>
+    <figcaption>The two seasons where unheated purging fails are the monsoon and the pollution season — and pollution season is when the product is worn most. The free-drying season is the one where biology matters least.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <p>There is a second, sharper reason heat earns its place. Airflow alone cannot take a surface below the moisture content it is in <em>equilibrium</em> with; at 90% ambient RH the equilibrium state is damp, no matter how long the blower runs. Heating the air creates a humidity deficit that doesn't exist outside, so drying becomes possible at all.</p>
+    <p>And note the numbers above: once heated, capacity (59–130 g/h) comfortably exceeds what 50 W of heater can actually evaporate (38 g/h). <strong>Heating converts a weather-dependent process into a power-dependent one</strong> — the cycle takes the same time in February as in August, which is what makes it something firmware can promise.</p>
+  </div>
+
+  <div class="callout prose">
+    <h3>Correction 2 — hot air dries, it does not sterilise</h3>
+    <p>Dry heat disinfection needs roughly 160 °C for two hours. At the 45–60 °C an acrylic-or-PP cartridge and a 60 W supply can reach, hot air removes water but kills very little; desiccated biofilm is dormant, not dead, and revives on the next refill.</p>
+    <p>The fix is almost free, because the heater is already there: <strong>pasteurise the water before draining it.</strong> Wet heat at 65 °C for ten minutes is standard <em>Legionella</em> control in water systems and is orders of magnitude more effective than dry air at the same temperature — and because the vessel is full, the hot water contacts every wetted surface, including the ones a brush misses. Heating 555 mL from 25 to 65 °C costs 34 Wh. Then drain, then dry.</p>
+  </div>
+
+  <figure class="panel scroll" style="margin-top:28px;">
+    <table>
+      <caption>The cycle, in order. Dock-powered at 60 W.</caption>
+      <thead><tr><th class="n">#</th><th>Phase</th><th>What happens</th><th class="n">Duration</th><th class="n">Wh</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>Pasteurise</td><td>Immersion element takes the full cartridge to 65 °C, holds 10 min. Blower off, vessel closed.</td><td class="n">40 min</td><td class="n">34</td></tr>
+        <tr><td class="n">2</td><td>Drain</td><td>Valve opens, vessel empties hot. Residual film is already pasteurised.</td><td class="n">2 min</td><td class="n">—</td></tr>
+        <tr><td class="n">3</td><td>Bulk dry</td><td>45 °C air through the cartridge, exhausted at a dedicated port — <em>not</em> through the polish filter.</td><td class="n">40 min<small> 2.7 h wet pad</small></td><td class="n">33<small>133</small></td></tr>
+        <tr><td class="n">4</td><td>Line dry</td><td>Air now dry, so divert it through polish filter, hose and nose cup — the parts nearest the rider's face.</td><td class="n">10 min</td><td class="n">8</td></tr>
+        <tr><td class="n">5</td><td>Verify</td><td>Everything off. Soak 20 min, then read cartridge RH. Trapped water re-humidifies a closed vessel; a timer would miss it.</td><td class="n">20 min</td><td class="n">—</td></tr>
+      </tbody>
+      <tfoot><tr><td class="n"></td><td>Total</td><td>Bubble column / wetted pad</td><td class="n">1.9 h<small>4.5 h</small></td><td class="n">75<small>175</small></td></tr></tfoot>
+    </table>
+    <figcaption>Phase 5 is what turns this from a timer into a closed loop, and it is the cheapest part: an RH and temperature sensor in the cartridge head is about ₹120 — a tenth of the NDIR CO₂ sensor this brief already argues against carrying.</figcaption>
+  </figure>
+
+  <div class="danger">
+    <h3>An interrupted cycle is worse than no cycle</h3>
+    <p>A cartridge sitting at 35–45 °C, saturated, with a nutrient layer of freshly scrubbed road organics, is not a neutral state — it is close to optimal growth conditions for the organism you are trying to avoid. A rider who unplugs the dock twenty minutes in has actively incubated it.</p>
+    <p>Two consequences, and neither is optional. <strong>Pasteurise first, dry second</strong> — that ordering means an interruption leaves a vessel that is wet but heat-treated, whereas drying first would leave one that is warm, damp and untreated. And <strong>firmware must treat a partial cycle as a failure state:</strong> log it, show it, and lock the unit out of wet mode until a complete cycle verifies. Falling back to dry mode — polish filter only — is safe and still useful, so the lockout costs the rider function rather than protection.</p>
+  </div>
+
+  <div class="prose">
+    <h3>Correction 3 — every 24 hours is a backstop, not a schedule</h3>
+    <p>Twenty-four hours is the right order of magnitude for a hard limit and the wrong one for a routine. The growth band is 20–45 °C; a damp cartridge in a Delhi May sits at 35 °C all day, where generation times are measured in hours. The actual duty cycle is a 20-minute commute followed by 23 hours damp — so the trigger should be <strong>putting the unit down, not a counter expiring.</strong></p>
+    <ul class="tight">
+      <li><strong>Dock insertion starts the cycle automatically.</strong> No button, no menu, no decision. The rider's only act of maintenance is plugging it in, which they already do on Mk2 to charge.</li>
+      <li><strong>A wet-timer runs in firmware whether or not the unit is docked</strong>, so the rider who leaves it in a pannier for three days is covered. At 24 h wet, wet mode is refused until a cycle completes.</li>
+      <li><strong>The timer resets on verified completion, not on cycle start.</strong> Phase 5's RH reading is the reset condition.</li>
+      <li><strong>The cycle does not replace cleaning.</strong> It removes the water, not the dust, insect fragments and organics that were scrubbed out — the nutrient cake that rehydrates on the next fill. A monthly physical clean stays mandatory; the cycle buys you the interval, not the exemption.</li>
+    </ul>
+  </div>
+
+  <div class="prose" style="margin-top:28px;">
+    <h3>What this forces elsewhere in the design</h3>
+    <ul class="tight">
+      <li><strong>It must be dock-powered.</strong> 75 Wh is 4.6× a whole ride's 16 Wh. It cannot come from the pack, and it certainly cannot come from a parked motorcycle's battery. Mk1's cost case was "no battery, no charger" — it now needs a dock too, though a dumb one: a 60 W supply and two contacts, no cell chemistry, no certification burden.</li>
+      <li><strong>A dedicated dry-cycle exhaust port.</strong> Open during phase 3 only. Push hot saturated air through HEPA media and you grow mould in the one component that cannot be cleaned.</li>
+      <li><strong>Never heat and charge together.</strong> Charging Li-ion above 45 °C is an IS 16046 problem. Mk2's dock must thermally separate the heater from the pack and sequence the two operations, gated on a pack thermistor.</li>
+      <li><strong>Clear acrylic is a prototype material only.</strong> PMMA crazes under repeated hot-wet cycling and under cleaning agents. The production part list already calls for moulded PP with a window — keep that, and rate the window for the same cycling. Twenty successful bench cycles in acrylic are not production data.</li>
+      <li><strong>Self-regulating element, plus an independent cutoff.</strong> A PTC heater limits its own temperature by construction, which handles the dry-run case that a resistive element turns into a fire. The thermal fuse is the second line, not the first.</li>
+      <li><strong>Stage B gets harder, not easier.</strong> The wetted pad this brief predicts "will win on the road" holds water by capillary action — which is exactly why it doesn't slosh, and exactly why it takes 2.7 hours to dry instead of 40 minutes. If B wins on capture and rideability, it loses four hours and 175 Wh every night. Weigh that in the cartridge decision rather than discovering it afterwards.</li>
+    </ul>
+  </div>
+
+  <div class="callout prose">
+    <h3>What it costs, and why it is still worth it</h3>
+    <p>Roughly <strong>₹500 of BOM</strong> — a 60 W PTC immersion element and cutoff at ₹260, the RH/temperature sensor at ₹120, heater drive and dock contacts at ₹90, and a controller uprated to carry the state machine and a non-volatile wet-timer. With assembly and overhead that is about ₹600 of factory cost, taking Mk1 from ₹1,893 to ₹2,492, plus a dock at roughly ₹400 factory as an accessory. The tables below include it.</p>
+    <p>That pushes retail MRP from about ₹7,300 to ₹9,500, which does not change the conclusion of the cost section so much as settle it: <strong>conventional retail was already dead, and this buries it.</strong> Direct and fleet are the routes. Against that, the alternative is carrying the one failure mode that ends the company rather than costing it a review — and a fleet buyer, who is the most likely customer, is precisely the buyer who will ask what stops this growing <em>Legionella</em> in a Chennai depot.</p>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>One product insight from the calendar</h2>
+    <p>North Indian pollution and North Indian heat do not coincide, and that should shape the product rather than being discovered late.</p>
+  </div>
+  <div class="season">
+    <div>
+      <span class="mon">NOV — FEB</span>
+      <h3>Pollution season</h3>
+      <p style="font-size:0.88rem;">Severe PM2.5, cold mornings, high humidity and fog. Riders want <strong>filtration and no cooling whatsoever</strong> — evaporative chilling here is actively unpleasant and will fog the visor badly.</p>
+      <p style="font-size:0.88rem;margin-bottom:0;"><span class="chip crit">Fogging risk highest</span></p>
+    </div>
+    <div>
+      <span class="mon">APR — JUN</span>
+      <h3>Heat season</h3>
+      <p style="font-size:0.88rem;">40 °C+, low humidity, moderate PM. Evaporative cooling works superbly in exactly these conditions, and a full-face helmet in Delhi in May is miserable enough that <strong>cooling may sell the product better than filtration does</strong>.</p>
+      <p style="font-size:0.88rem;margin-bottom:0;"><span class="chip good">Cooling most effective</span></p>
+    </div>
+    <div>
+      <span class="mon">JUL — SEP</span>
+      <h3>Monsoon</h3>
+      <p style="font-size:0.88rem;">High humidity kills evaporative cooling, rain suppresses PM. Lowest-value season, hardest on electrics, and the season the <strong>sanitising cycle earns its cost</strong> — warm, damp, and no drying power in the ambient air. Design for a <strong>dry bypass mode</strong> that routes air through the polish filter only.</p>
+      <p style="font-size:0.88rem;margin-bottom:0;"><span class="chip warn">Bypass mode needed</span></p>
+    </div>
+  </div>
+  <div class="prose" style="margin-top:24px;">
+    <p>Two riding modes fall straight out of that: <strong>dry mode</strong> (polish filter only, winter) and <strong>wet mode</strong> (water stage engaged, summer). Same hardware, a valve and a switch. It also gives you a second reason to buy, which matters when the first one — invisible particulate — is a benefit nobody can feel. The sanitising cycle is the third mode, and the only one the rider never selects.</p>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>Production cost</h2>
+    <p>Costed at Indian manufacturing rates for two configurations, because one design decision moves the price more than everything else combined.</p>
+  </div>
+
+  <div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+    <div class="opt">
+      <h3>Mk1 · Bike-powered</h3>
+      <p class="tag">12 V from the motorcycle, SAE connector</p>
+      <p>No battery, no charger, no cell certification. Works whenever the engine runs — which for a commuter is exactly when they need it.</p>
+      <p class="last"><span class="chip good">₹1,893 factory cost</span></p>
+    </div>
+    <div class="opt">
+      <h3>Mk2 · Self-powered</h3>
+      <p class="tag">3S Li-ion pack, USB-C charging</p>
+      <p>Works off the bike and across vehicles. Adds the battery, a charge circuit, IS 16046 and UN38.3 certification, and shipping restrictions.</p>
+      <p class="last"><span class="chip warn">₹2,520 factory cost</span></p>
+    </div>
+  </div>
+
+  <figure class="panel scroll" style="margin-top:28px;">
+    <table>
+      <caption>Bill of materials at ~10,000 units/year. Indian sourcing, indicative. Excludes the dock — a separate accessory at roughly ₹400 factory for Mk1 (60 W supply and two contacts) and ₹480 for Mk2 (adds the charger and the pack interlock).</caption>
+      <thead><tr><th>Item</th><th class="n">Mk1 ₹</th><th class="n">Mk2 ₹</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Blower, 12 V brushless centrifugal</td><td class="n">450</td><td class="n">450</td><td>Largest single line in Mk1</td></tr>
+        <tr><td>Battery pack 3S + BMS</td><td class="n">—</td><td class="n">520</td><td>Largest single line in Mk2</td></tr>
+        <tr><td>Pack shell, sewn carrier + tray</td><td class="n">250</td><td class="n">250</td><td>Sewn goods are cheap in India</td></tr>
+        <tr><td>Controller PCBA</td><td class="n">110</td><td class="n">160</td><td>Flow monitoring, PWM, stall detect, cycle state machine</td></tr>
+        <tr><td>Sanitising heater, 60 W PTC + cutoff</td><td class="n">260</td><td class="n">260</td><td>Self-regulating; the cutoff is the second line</td></tr>
+        <tr><td>RH + temp sensor, cartridge head</td><td class="n">120</td><td class="n">120</td><td>Closes the loop on phase 5. Cheap for what it proves</td></tr>
+        <tr><td>Heater drive + dock contacts</td><td class="n">90</td><td class="n">110</td><td>Mk2 adds the pack-temperature interlock</td></tr>
+        <tr><td>Breakaway coupling</td><td class="n">120</td><td class="n">120</td><td>Safety-critical, do not value-engineer</td></tr>
+        <tr><td>Diffuser + nose cup, TPE</td><td class="n">110</td><td class="n">110</td><td>Sized per helmet family</td></tr>
+        <tr><td>Hose, reinforced TPE 1.2 m</td><td class="n">90</td><td class="n">90</td><td></td></tr>
+        <tr><td>Cartridge body</td><td class="n">70</td><td class="n">55</td><td>Mk1 uses cut extruded tube — no mould</td></tr>
+        <tr><td>Top cap, 2-shot with seal</td><td class="n">50</td><td class="n">50</td><td>Bayonet needs side action</td></tr>
+        <tr><td>Bottom cap</td><td class="n">35</td><td class="n">35</td><td></td></tr>
+        <tr><td>Diffuser plate, sintered PE</td><td class="n">40</td><td class="n">40</td><td></td></tr>
+        <tr><td>Polish filter, one included</td><td class="n">40</td><td class="n">40</td><td>Consumable, sold as refills</td></tr>
+        <tr><td>Drain valve, quarter-turn</td><td class="n">30</td><td class="n">30</td><td></td></tr>
+        <tr><td>Demister pack, knitted PP</td><td class="n">25</td><td class="n">25</td><td></td></tr>
+        <tr><td>Seals, fasteners, wiring</td><td class="n">75</td><td class="n">75</td><td></td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>BOM subtotal</td><td class="n">1,965</td><td class="n">2,540</td><td></td></tr>
+        <tr><td>+ assembly, QC, leak &amp; flow test, packaging, scrap</td><td class="n">260</td><td class="n">275</td><td>~30 min labour, incl. heater function test</td></tr>
+        <tr><td>+ factory overhead 12%</td><td class="n">267</td><td class="n">338</td><td></td></tr>
+        <tr><td>Factory cost, excl. tooling</td><td class="n">2,492</td><td class="n">3,153</td><td></td></tr>
+      </tfoot>
+    </table>
+  </figure>
+
+  <figure class="panel scroll" style="margin-top:24px;">
+    <table>
+      <caption>Non-recurring engineering and tooling.</caption>
+      <thead><tr><th>Item</th><th class="n">Mk1 ₹</th><th class="n">Mk2 ₹</th></tr></thead>
+      <tbody>
+        <tr><td>Injection moulds — caps, diffuser, cup, coupling, tray</td><td class="n">17,00,000</td><td class="n">21,50,000</td></tr>
+        <tr><td>Cartridge body mould</td><td class="n">—</td><td class="n">4,50,000</td></tr>
+        <tr><td>Industrial design and CAD</td><td class="n">3,00,000</td><td class="n">3,00,000</td></tr>
+        <tr><td>Electronics design and firmware</td><td class="n">3,00,000</td><td class="n">4,00,000</td></tr>
+        <tr><td>Prototype iterations and test rigs</td><td class="n">2,50,000</td><td class="n">2,50,000</td></tr>
+        <tr><td>Safety testing and certification</td><td class="n">2,50,000</td><td class="n">3,00,000</td></tr>
+        <tr><td>Li-ion cell certification (IS 16046, UN38.3)</td><td class="n">—</td><td class="n">2,00,000</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total NRE</td><td class="n">28,00,000</td><td class="n">40,50,000</td></tr></tfoot>
+    </table>
+  </figure>
+
+  <div class="tool" style="margin-top:28px;">
+    <div class="controls">
+      <div class="ctl">
+        <label for="vol">Annual volume <output id="o-vol">10,000</output></label>
+        <input type="range" id="vol" min="500" max="60000" step="500" value="10000">
+        <p class="hint">Tooling amortised across one year of production.</p>
+      </div>
+      <div class="ctl">
+        <label for="gm">Target gross margin <output id="o-gm">45%</output></label>
+        <input type="range" id="gm" min="20" max="65" step="1" value="45">
+        <p class="hint">On the brand's own selling price, before channel.</p>
+      </div>
+      <div class="ctl">
+        <label for="cfg">Configuration <output id="o-cfg">Mk1</output></label>
+        <input type="range" id="cfg" min="0" max="1" step="1" value="0">
+        <p class="hint">Slide right for Mk2 self-powered.</p>
+      </div>
+    </div>
+    <div class="results">
+      <div><span class="k">Unit cost</span><span class="v" id="c-cost">—</span></div>
+      <div><span class="k">Ex-factory</span><span class="v" id="c-exf">—</span></div>
+      <div><span class="k">D2C price</span><span class="v" id="c-d2c">—</span></div>
+      <div><span class="k">Retail MRP</span><span class="v" id="c-ret">—</span></div>
+      <div><span class="k">Fleet price</span><span class="v" id="c-fleet">—</span></div>
+      <div><span class="k">Break-even</span><span class="v" id="c-be">—</span></div>
+    </div>
+    <div id="c-verdict"></div>
+  </div>
+
+  <div class="prose" style="margin-top:30px;">
+    <h3>The problem the numbers expose</h3>
+    <p>At 10,000 units a year through conventional retail, Mk1 lands around <strong>₹7,300 MRP</strong> — roughly two and a half times the ₹3,000 helmet it bolts onto. Nobody buys an accessory that costs more than the thing it attaches to, however good the filtration is.</p>
+    <p>Three levers actually move that, in order of effect:</p>
+    <ul class="tight">
+      <li><strong>Skip the retail stack.</strong> Distributor and retailer margins multiply the price by about 1.56× before GST. Selling direct takes the same unit to roughly ₹4,700. This is the single biggest lever and it costs nothing but a different go-to-market.</li>
+      <li><strong>Take the battery out.</strong> Mk1 versus Mk2 saves ₹627 of factory cost and ₹12.5 lakh of NRE, and removes lithium shipping restrictions entirely. A motorcycle already carries a 12 V supply — using it is nearly free.</li>
+      <li><strong>Sell to fleets, not individuals.</strong> A delivery company buying 500 units for rider retention pays no CAC, needs no retail margin and signs once. At 32% margin that is about ₹3,200 a unit, and the buyer is someone whose riders are exposed 8–10 hours a day.</li>
+    </ul>
+  </div>
+
+  <div class="callout prose">
+    <h3>Where the real margin probably is</h3>
+    <p>The polish filter is a ₹40 consumable. If a rider replaces it every two or three months, that is a recurring revenue line with far better margin than the hardware — the familiar razor-and-blades position, and the reason to make the cartridge washable but the polish pad proprietary.</p>
+    <p>It also inverts the pitch. You are not selling a ₹5,000 gadget; you are selling a device whose running cost is ₹15 a month because the water does the bulk of the work. Against a disposable N95 habit at ₹30–50 a week, the payback argument is straightforward and does not depend on anyone believing a PM2.5 number they cannot feel.</p>
+  </div>
+
+  <div class="prose">
+    <h3>One cost-driven design change</h3>
+    <p>I argued earlier for keeping a CO₂ sensor in the production unit. At volume an NDIR sensor is ₹800–1,500 — up to a third of the factory cost, for a part that measures a hazard the <em>loose, fail-open cup already bounds by design</em>.</p>
+    <p>The defensible position: instrument CO₂ heavily during validation, then ship with cheap flow monitoring as the proxy, since inadequate flow is the actual failure mode. Keep the sensor as a Pro SKU for fleet buyers who want logged evidence of rider protection — where it becomes a feature someone pays for rather than a cost everyone carries.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Cost figures are order-of-magnitude estimates at Indian sourcing rates and should be read with ±30% error bars until quoted — nothing here has been tendered. Scrubber efficiency figures from published wet-scrubber literature; airflow requirements from NIOSH powered-air-purifying-respirator standards. Sizing calculations are first-order, assuming water at 1 kg/L, a 30% allowance for vessel mass, 30% added pressure loss over static head, and 25% blower efficiency. Component pricing is indicative Indian retail. This is a design brief, not a validated design — nothing here has been built or tested.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var q = document.getElementById('q'), u = document.getElementById('u'),
+      h = document.getElementById('h'), t = document.getElementById('t');
+  var els = [q, u, h, t];
+
+  function f(id){ return document.getElementById(id); }
+
+  function calc(){
+    var Q = +q.value, U = +u.value / 100, H = +h.value / 1000, T = +t.value;
+    f('o-q').textContent = Q + ' L/min';
+    f('o-u').textContent = U.toFixed(2) + ' m/s';
+    f('o-h').textContent = (H * 1000).toFixed(0) + ' mm';
+    f('o-t').textContent = T + ' h';
+
+    var Qm = Q / 60000;                        // m3/s
+    var A = Qm / U;                            // m2
+    var D = Math.sqrt(4 * A / Math.PI) * 100;  // cm
+    var V = A * H * 1000;                      // litres
+    var mass = V * 1.3;                        // kg, water + 30% vessel
+    var dP = 1000 * 9.81 * H * 1.3;            // Pa, static head + 30% losses
+    var wAir = dP * Qm;                        // W
+    var wEl = wAir / 0.25;                     // W electrical
+    var wh = wEl * T;                          // Wh
+
+    f('r-d').innerHTML = D.toFixed(1) + '<small> cm</small>';
+    f('r-v').innerHTML = V.toFixed(2) + '<small> L</small>';
+    f('r-m').innerHTML = mass.toFixed(2) + '<small> kg</small>';
+    f('r-p').innerHTML = Math.round(dP) + '<small> Pa</small>';
+    f('r-w').innerHTML = wEl.toFixed(1) + '<small> W</small>';
+    f('r-b').innerHTML = Math.round(wh) + '<small> Wh</small>';
+
+    var v = f('verdict'), msg, col;
+    if (mass <= 0.6){
+      col = 'var(--good)'; msg = '<b>Wearable.</b> At ' + mass.toFixed(2) + ' kg this fits a waist pack. ' +
+        'But check Q — below about 60 L/min you must feed a nose-and-mouth cup inside the helmet, not the whole shell, or CO₂ will accumulate.';
+    } else if (mass <= 1.2){
+      col = 'var(--warn)'; msg = '<b>Borderline.</b> ' + mass.toFixed(2) + ' kg is a small backpack or a tank-bag mount. ' +
+        'Acceptable for a prototype, heavy for a product. Try raising gas velocity or cutting water depth and see what it costs you in capture.';
+    } else {
+      col = 'var(--crit)'; msg = '<b>Too heavy to wear.</b> ' + mass.toFixed(2) + ' kg belongs on the bike, not the rider — ' +
+        'which means a hose long enough to need a very reliable breakaway. Reduce airflow by enclosing only the breathing zone.';
+    }
+    var bank = (wh / 37).toFixed(1);
+    v.style.borderLeft = '3px solid ' + col;
+    v.innerHTML = msg + ' Power draw is modest throughout: ' + Math.round(wh) +
+      ' Wh is about ' + bank + '× a standard 10,000 mAh power bank.';
+  }
+  els.forEach(function(e){ e.addEventListener('input', calc); });
+  calc();
+
+  /* ---------- production cost model ---------- */
+  var CFG = [
+    {name:'Mk1', label:'Mk1 bike-powered', vc:1893, nre:2800000},
+    {name:'Mk2', label:'Mk2 self-powered', vc:2520, nre:4050000}
+  ];
+  var vol = f('vol'), gm = f('gm'), cfg = f('cfg');
+
+  function rupee(x){
+    return '₹' + Math.round(x).toLocaleString('en-IN');
+  }
+
+  function cost(){
+    var V = +vol.value, M = +gm.value / 100, C = CFG[+cfg.value];
+    f('o-vol').textContent = V.toLocaleString('en-IN');
+    f('o-gm').textContent = Math.round(M * 100) + '%';
+    f('o-cfg').textContent = C.name;
+
+    var amort = C.nre / V;
+    var unit = C.vc + amort;
+    var exf = unit / (1 - M);                 // brand selling price, pre-GST
+    var d2c = exf * 1.18;                     // direct, + GST
+    var ret = exf * 1.2 * 1.3 * 1.18;         // distributor +20%, retailer +30%, + GST
+    var fleet = (C.vc + amort) / (1 - 0.32) * 1.18;
+    var be = C.nre / Math.max(1, exf - C.vc);
+
+    f('c-cost').innerHTML = rupee(unit) + '<small>incl. ' + rupee(amort) + ' tooling</small>';
+    f('c-exf').innerHTML = rupee(exf) + '<small>pre-GST</small>';
+    f('c-d2c').innerHTML = rupee(d2c) + '<small>incl. GST</small>';
+    f('c-ret').innerHTML = rupee(ret) + '<small>incl. GST</small>';
+    f('c-fleet').innerHTML = rupee(fleet) + '<small>at 32% margin</small>';
+    f('c-be').innerHTML = Math.round(be).toLocaleString('en-IN') + '<small>units, tooling only</small>';
+
+    var v = f('c-verdict'), msg, col;
+    var ratio = d2c / 3000;
+    if (ratio <= 1.4){
+      col = 'var(--good)';
+      msg = '<b>Sellable.</b> At ' + rupee(d2c) + ' direct, this is ' + ratio.toFixed(1) +
+            '× the price of the ₹3,000 reference helmet — close enough that a safety-motivated buyer will consider it.';
+    } else if (ratio <= 2.2){
+      col = 'var(--warn)';
+      msg = '<b>A stretch.</b> ' + rupee(d2c) + ' is ' + ratio.toFixed(1) +
+            '× the helmet. Viable for enthusiasts and fleets, hard for the mass commuter. Push volume or drop to Mk1.';
+    } else {
+      col = 'var(--crit)';
+      msg = '<b>Priced out.</b> ' + rupee(d2c) + ' is ' + ratio.toFixed(1) +
+            '× the helmet it attaches to. Either volume is too low to carry the tooling, or the margin target is unrealistic for a first product.';
+    }
+    v.style.borderLeft = '3px solid ' + col;
+    v.innerHTML = msg + ' Break-even on tooling alone is ' + Math.round(be).toLocaleString('en-IN') +
+      ' units; add a year of a small team and marketing — call it ₹60 lakh — and you need roughly ' +
+      Math.round((C.nre + 6000000) / Math.max(1, exf - C.vc)).toLocaleString('en-IN') + '.';
+  }
+  [vol, gm, cfg].forEach(function(e){ e.addEventListener('input', cost); });
+  cost();
+})();
+</script>

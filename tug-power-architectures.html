@@ -1,0 +1,846 @@
+<title>Tug Power Architectures</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --paper:#ECEFF2; --surface:#FBFCFD; --surface-2:#F3F6F8;
+    --ink:#111A20; --ink-2:#4D5D66; --ink-3:#73838C;
+    --line:#D2DADE; --line-strong:#B6C2C9;
+    --cold:#0E6E95; --hot:#BF6A12;
+    --good:#2C6A50; --warn:#8A6410; --crit:#8E2B37;
+    --good-bg:#E4EFE9; --warn-bg:#F6EEDC; --crit-bg:#F5E3E5;
+    --shell:1100px; --prose:66ch;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0D1316; --surface:#151D22; --surface-2:#1B252B;
+      --ink:#E4ECEF; --ink-2:#9BADB7; --ink-3:#7A8C96;
+      --line:#25323A; --line-strong:#38474F;
+      --cold:#2FA0CC; --hot:#C27A2A;
+      --good:#58B38C; --warn:#C9A24A; --crit:#D4707C;
+      --good-bg:#172A23; --warn-bg:#2B2416; --crit-bg:#2C1A1E;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0D1316; --surface:#151D22; --surface-2:#1B252B;
+    --ink:#E4ECEF; --ink-2:#9BADB7; --ink-3:#7A8C96;
+    --line:#25323A; --line-strong:#38474F;
+    --cold:#2FA0CC; --hot:#C27A2A;
+    --good:#58B38C; --warn:#C9A24A; --crit:#D4707C;
+    --good-bg:#172A23; --warn-bg:#2B2416; --crit-bg:#2C1A1E;
+  }
+
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  }
+  .shell{max-width:var(--shell);margin:0 auto;padding-inline:20px;padding-block:0 72px;}
+  .prose{max-width:var(--prose);}
+
+  h1,h2,h3,h4,.eyebrow,th,.chip,.stat-n{font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;}
+  h1{font-size:clamp(2.5rem,7.5vw,4.2rem);font-weight:700;line-height:0.96;letter-spacing:-0.01em;margin:0 0 18px;text-wrap:balance;}
+  h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:600;line-height:1.08;margin:0 0 14px;text-wrap:balance;}
+  h3{font-size:1.12rem;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;margin:0 0 8px;}
+  h4{font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px;}
+  p{margin:0 0 16px;}
+  a{color:var(--cold);text-underline-offset:3px;text-decoration-thickness:1px;}
+  a:hover{color:var(--ink);}
+  a:focus-visible,.bar-row:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:2px;}
+  strong{font-weight:600;}
+  code,.mono,.num{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;}
+  code{font-size:0.88em;background:var(--surface-2);padding:1px 5px;border-radius:3px;}
+  .eyebrow{font-size:0.82rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px;}
+
+  header.top{border-bottom:1px solid var(--line-strong);padding-block:56px 34px;}
+  .lede{font-size:clamp(1.08rem,2.4vw,1.3rem);line-height:1.5;color:var(--ink-2);max-width:62ch;margin:0 0 26px;}
+  .refcase{
+    display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);background:var(--surface);
+    max-width:760px;
+  }
+  .refcase div{padding:13px 18px;border-right:1px solid var(--line);flex:1 1 auto;}
+  .refcase div:last-child{border-right:none;}
+  .refcase .k{display:block;font-family:"Saira Condensed",sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px;}
+  .refcase .v{font-family:"IBM Plex Mono",monospace;font-size:0.92rem;color:var(--ink);}
+
+  section{padding-block:46px 0;}
+  section + section{border-top:1px solid var(--line);margin-top:46px;}
+
+  figure{margin:28px 0 0;}
+  figcaption{font-size:0.82rem;color:var(--ink-3);margin-top:12px;max-width:68ch;line-height:1.5;}
+  .panel{background:var(--surface);border:1px solid var(--line);padding:22px 20px;}
+  .scroll{overflow-x:auto;}
+  .fig-title{font-family:"Saira Condensed",sans-serif;font-size:1rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 4px;}
+  .fig-sub{font-size:0.85rem;color:var(--ink-3);margin:0 0 20px;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 18px;font-size:0.84rem;color:var(--ink-2);}
+  .legend span{display:flex;align-items:center;gap:7px;}
+  .sw{width:13px;height:13px;border-radius:2px;flex:none;}
+
+  table{border-collapse:collapse;width:100%;font-size:0.9rem;min-width:620px;}
+  caption{text-align:left;font-size:0.82rem;color:var(--ink-3);padding-bottom:10px;}
+  th{text-align:left;font-weight:600;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line-strong);padding:0 12px 8px 0;vertical-align:bottom;}
+  td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top;color:var(--ink-2);}
+  td:first-child{color:var(--ink);}
+  td.n,th.n{text-align:right;}
+  td.n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .fluid{font-family:"IBM Plex Mono",monospace;font-size:0.85rem;color:var(--ink);}
+  .formula{font-size:0.78rem;color:var(--ink-3);display:block;font-family:"IBM Plex Mono",monospace;}
+
+  .chip{display:inline-block;font-size:0.71rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;}
+  .chip.good{background:var(--good-bg);color:var(--good);}
+  .chip.warn{background:var(--warn-bg);color:var(--warn);}
+  .chip.crit{background:var(--crit-bg);color:var(--crit);}
+
+  /* ---------- architecture cards ---------- */
+  .arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px;}
+  .arch{background:var(--surface);padding:22px 20px;display:flex;flex-direction:column;}
+  .arch-top{display:flex;align-items:baseline;gap:11px;margin-bottom:4px;}
+  .arch-id{
+    font-family:"IBM Plex Mono",monospace;font-size:0.78rem;font-weight:600;
+    width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:50%;
+    background:var(--surface-2);color:var(--ink-3);border:1px solid var(--line-strong);
+  }
+  .arch.win .arch-id{background:var(--good);color:var(--surface);border-color:transparent;}
+  .arch h3{margin:0;font-size:1.06rem;line-height:1.15;}
+  .arch .sub{font-size:0.84rem;color:var(--ink-3);margin:0 0 16px 35px;line-height:1.35;}
+  .arch-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:16px;}
+  .arch-stats div{background:var(--surface-2);padding:9px 11px;}
+  .arch-stats .k{display:block;font-family:"Saira Condensed",sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-3);}
+  .arch-stats .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:1rem;font-weight:600;color:var(--ink);}
+  .pc{margin:0 0 12px;font-size:0.87rem;line-height:1.5;}
+  .pc b{font-family:"Saira Condensed",sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;display:block;margin-bottom:3px;}
+  .pc.pro b{color:var(--good);}
+  .pc.con b{color:var(--crit);}
+  .arch .verdict-line{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);}
+
+  table.matrix{min-width:860px;font-size:0.85rem;}
+  table.matrix td:first-child{font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:0.95rem;}
+  table.matrix tr.hl td{background:var(--surface-2);}
+  table.matrix tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--good);}
+  .mark{font-family:"IBM Plex Mono",monospace;font-size:0.95rem;}
+  .mark.y{color:var(--good);} .mark.n{color:var(--crit);} .mark.m{color:var(--warn);}
+
+  /* ---------- diagram ---------- */
+  .diagram svg{display:block;width:100%;min-width:640px;height:auto;}
+  .d-box{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1;}
+  .d-box-hot{fill:var(--surface-2);stroke:var(--hot);stroke-width:1.5;}
+  .d-box-cold{fill:var(--surface-2);stroke:var(--cold);stroke-width:1.5;}
+  .d-lbl{fill:var(--ink);font-family:"Saira Condensed",sans-serif;font-size:15px;font-weight:600;letter-spacing:0.04em;}
+  .d-sub{fill:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-size:10.5px;}
+  .d-state{fill:var(--ink-2);font-family:"IBM Plex Mono",monospace;font-size:11px;}
+  .d-pipe{fill:none;stroke:var(--line-strong);stroke-width:2;}
+  .d-pipe-hot{fill:none;stroke:var(--hot);stroke-width:2.5;}
+  .d-pipe-cold{fill:none;stroke:var(--cold);stroke-width:2.5;}
+  .d-ray{stroke:var(--hot);stroke-width:1.5;fill:none;}
+  .d-rad{stroke:var(--cold);stroke-width:1.5;fill:none;}
+
+  /* ---------- charts ---------- */
+  .lc{display:block;width:100%;min-width:600px;height:auto;}
+  .lc-grid{stroke:var(--line);stroke-width:1;}
+  .lc-axis{stroke:var(--line-strong);stroke-width:1;}
+  .lc-tick{fill:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-size:11px;}
+  .lc-line{fill:none;stroke:var(--cold);stroke-width:2;stroke-linejoin:round;}
+  .lc-area{fill:var(--cold);opacity:0.08;}
+  .lc-note{fill:var(--ink-2);font-family:"IBM Plex Mono",monospace;font-size:11px;}
+  .lc-axlabel{fill:var(--ink-3);font-family:"Saira Condensed",sans-serif;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;}
+  .lc-dot{stroke:var(--surface);stroke-width:2;}
+  .lc-cross{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3;}
+
+  .bars{display:flex;flex-direction:column;gap:7px;}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 74px;align-items:center;gap:12px;cursor:default;}
+  .bar-row:hover .bar{filter:brightness(1.12);}
+  .bar-name{font-family:"IBM Plex Mono",monospace;font-size:0.8rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bar-name em{font-style:normal;color:var(--ink-3);}
+  .bar-track{height:17px;background:var(--surface-2);border-radius:2px;}
+  .bar{height:100%;border-radius:0 4px 4px 0;}
+  .bar-val{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:0.8rem;color:var(--ink-2);text-align:right;}
+  .axis-marks{display:grid;grid-template-columns:118px 1fr 74px;gap:12px;margin-top:10px;font-size:0.72rem;color:var(--ink-3);}
+  .axis-inner{display:flex;justify-content:space-between;}
+
+  #tip{position:fixed;z-index:50;pointer-events:none;opacity:0;transition:opacity .1s;background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1.5;padding:7px 10px;border-radius:3px;max-width:240px;}
+  #tip b{font-weight:600;}
+
+  /* ---------- trade tool ---------- */
+  .tool{background:var(--surface);border:1px solid var(--line-strong);margin-top:28px;}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:18px;padding:18px 20px 22px;border-bottom:1px solid var(--line);}
+  .ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:"Saira Condensed",sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:7px;}
+  .ctl output{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:0.85rem;color:var(--hot);letter-spacing:0;text-transform:none;font-weight:500;}
+  .ctl input[type=range]{width:100%;height:22px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;}
+  .ctl input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line-strong);border-radius:2px;}
+  .ctl input[type=range]::-moz-range-track{height:3px;background:var(--line-strong);border-radius:2px;}
+  .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;background:var(--hot);margin-top:-6px;border:none;}
+  .ctl input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--hot);border:none;}
+  .ctl input[type=range]:focus-visible{outline:2px solid var(--hot);outline-offset:4px;}
+  .ctl .hint{font-size:0.74rem;color:var(--ink-3);margin-top:4px;line-height:1.35;}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line);}
+  .readout > div{background:var(--surface-2);padding:15px 18px;}
+  .readout .k{font-family:"Saira Condensed",sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px;}
+  .readout .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:1.22rem;font-weight:600;color:var(--ink);display:block;line-height:1.15;}
+  .readout .v small{font-size:0.72rem;font-weight:400;color:var(--ink-3);}
+  .tool-table-wrap{overflow-x:auto;}
+  table.trade{min-width:760px;font-size:0.86rem;}
+  table.trade th{padding:14px 12px 9px 20px;}
+  table.trade th + th{padding-left:0;}
+  table.trade td{padding:9px 12px 9px 20px;}
+  table.trade td + td{padding-left:0;}
+  table.trade tr.dead td{opacity:0.44;}
+  table.trade tr.best td{background:var(--surface-2);}
+  table.trade tr.best td:first-child{box-shadow:inset 3px 0 0 var(--good);}
+  .rank{font-family:"IBM Plex Mono",monospace;font-size:0.72rem;color:var(--ink-3);display:inline-block;min-width:18px;}
+  .flagline{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;}
+  .flag{font-family:"Saira Condensed",sans-serif;font-size:0.67rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:1px 6px;border-radius:2px;background:var(--surface-2);color:var(--ink-3);border:1px solid var(--line);}
+  .flag.bad{background:var(--crit-bg);color:var(--crit);border-color:transparent;}
+  .flag.mid{background:var(--warn-bg);color:var(--warn);border-color:transparent;}
+  .flag.ok{background:var(--good-bg);color:var(--good);border-color:transparent;}
+  .barcell i{display:block;height:5px;background:var(--cold);border-radius:0 3px 3px 0;margin-top:4px;}
+  .tool-foot{padding:16px 20px;font-size:0.8rem;color:var(--ink-3);line-height:1.5;border-top:1px solid var(--line);}
+
+  ul.tight{margin:0 0 16px;padding-left:1.1em;}
+  ul.tight li{margin-bottom:9px;}
+  ul.tight li::marker{color:var(--ink-3);}
+
+  .callout{border-left:3px solid var(--hot);background:var(--surface);padding:18px 20px;margin:26px 0;}
+  .callout h3{color:var(--hot);margin-bottom:6px;}
+  .callout p:last-child{margin-bottom:0;}
+
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px;}
+  .links > div{background:var(--surface);padding:18px;}
+  .links h4{margin-bottom:10px;}
+  .links ul{margin:0;padding:0;list-style:none;font-size:0.88rem;}
+  .links li{margin-bottom:9px;line-height:1.4;}
+  .links li span{display:block;color:var(--ink-3);font-size:0.78rem;}
+
+  footer{border-top:1px solid var(--line-strong);margin-top:56px;padding-top:24px;font-size:0.8rem;color:var(--ink-3);max-width:70ch;}
+
+  @media (max-width:560px){
+    .bar-row,.axis-marks{grid-template-columns:92px 1fr 58px;gap:8px;}
+    .bar-name,.bar-val{font-size:0.72rem;}
+    table.trade th,table.trade td{padding-left:14px;}
+    table.trade th + th,table.trade td + td{padding-left:0;}
+    .refcase div{border-right:none;border-bottom:1px solid var(--line);}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+</style>
+
+<div class="shell">
+
+<header class="top">
+  <p class="eyebrow">Power system trade study · uncrewed satellite-servicing tug</p>
+  <h1>Tug Power Architectures</h1>
+  <p class="lede">Five ways to power a robotic servicing vehicle, compared on the two things that actually decide it in space: kilograms and deployed area. Includes a live working-fluid trade study for the heat-engine options.</p>
+  <div class="refcase">
+    <div><span class="k">Reference vehicle</span><span class="v">Uncrewed servicing tug</span></div>
+    <div><span class="k">Bus power</span><span class="v">10 kWe</span></div>
+    <div><span class="k">Mission</span><span class="v">LEO → GEO, multiple clients</span></div>
+    <div><span class="k">Propulsion</span><span class="v">Electric</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="prose">
+    <h2>The constraint that shapes every option</h2>
+    <p>On Earth a power system is judged on efficiency. In orbit it is judged on mass, and for anything that runs a heat engine the mass is dominated by one component: the radiator.</p>
+    <p>A spacecraft can only shed heat by radiating it, which means every watt rejected obeys <code>q = ε σ T⁴</code>. A radiator at 250 K sheds about 190 W/m²; at 400 K the same panel sheds 1 230 W/m². That fourth power is why a heat engine's cold end, not its hot end, sets the size of the vehicle — and why a 25%-efficient engine must carry area to throw away the other 75%.</p>
+    <p>A photovoltaic array has no such obligation. It converts in a single surface that radiates its own losses off both faces. <strong>That asymmetry, not conversion efficiency, is what every comparison below turns on.</strong></p>
+  </div>
+
+  <figure class="panel scroll">
+    <p class="fig-title">Radiator heat rejection vs. temperature</p>
+    <p class="fig-sub">Specific rejection per m², emissivity ε = 0.85, radiating to deep space</p>
+    <svg class="lc" id="lc" role="img" viewBox="0 0 700 380" aria-label="Line chart of radiator heat rejection per square metre against temperature from 200 to 450 kelvin, rising as the fourth power. Markers at 290 K showing 341 W/m² for a low-temperature refrigerant condenser and 360 K showing 810 W/m² for a toluene condenser."></svg>
+    <figcaption>Hover to read any point. The markers are the condensing temperatures of a low-temperature refrigerant and of toluene — the gap between them is why working-fluid choice matters so much to vehicle mass.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2 class="prose">The five architectures</h2>
+  <p class="prose">Each sized for the same 10 kWe bus. Mass and area figures are first-order estimates from the stated assumptions, for comparison rather than design.</p>
+
+  <div class="arch-grid">
+
+    <div class="arch win">
+      <div class="arch-top"><span class="arch-id">A</span><h3>Photovoltaic + battery</h3></div>
+      <p class="sub">Triple-junction array, Li-ion storage. What every servicing vehicle flying today uses.</p>
+      <div class="arch-stats">
+        <div><span class="k">System mass</span><span class="v">~90 kg</span></div>
+        <div><span class="k">Deployed area</span><span class="v">~27 m²</span></div>
+        <div><span class="k">Specific mass</span><span class="v">9 kg/kWe</span></div>
+        <div><span class="k">Status</span><span class="v">Flying</span></div>
+      </div>
+      <p class="pc pro"><b>Wins on</b>Lowest mass and smallest area by a wide margin. Tolerant of off-pointing — a gimballed wing takes a cosine loss, not a shutdown. No moving parts, no fluid, graceful degradation: a micrometeoroid costs one string, not the vehicle. Power transfers across a rotating joint through mature slip rings.</p>
+      <p class="pc con"><b>Loses on</b>Permanent radiation damage crossing the Van Allen belts — up to 8% power loss by the time an electrically-raised vehicle reaches GEO, compounding over repeated transits.</p>
+      <p class="verdict-line"><span class="chip good">Baseline — hard to beat</span></p>
+    </div>
+
+    <div class="arch">
+      <div class="arch-top"><span class="arch-id">B</span><h3>Solar dynamic ORC</h3></div>
+      <p class="sub">Concentrator, toluene Rankine loop, turbine, radiator. The pure heat-exchanger approach.</p>
+      <div class="arch-stats">
+        <div><span class="k">System mass</span><span class="v">~200 kg</span></div>
+        <div><span class="k">Deployed area</span><span class="v">~79 m²</span></div>
+        <div><span class="k">Specific mass</span><span class="v">20 kg/kWe</span></div>
+        <div><span class="k">Status</span><span class="v">Never flown</span></div>
+      </div>
+      <p class="pc pro"><b>Wins on</b>Complete immunity to radiation damage — electron flux does nothing to a sealed loop. Thermal storage rides through eclipse without batteries.</p>
+      <p class="pc con"><b>Loses on</b>2.2× the mass and 2.9× the area of (A), because collector <em>and</em> radiator both scale with the heat you process. Needs arcminute Sun tracking, which conflicts directly with pointing at a client. Loop puncture is total vehicle loss.</p>
+      <p class="verdict-line"><span class="chip crit">Dominated by (A)</span></p>
+    </div>
+
+    <div class="arch">
+      <div class="arch-top"><span class="arch-id">C</span><h3>Fission reactor + closed Brayton</h3></div>
+      <p class="sub">The architecture NASA is actually building, at 100 kWe for the lunar surface.</p>
+      <div class="arch-stats">
+        <div><span class="k">System mass</span><span class="v">~1500 kg</span></div>
+        <div><span class="k">Radiator</span><span class="v">~24 m²</span></div>
+        <div><span class="k">Specific mass</span><span class="v">150 kg/kWe</span></div>
+        <div><span class="k">Status</span><span class="v">In development</span></div>
+      </div>
+      <p class="pc pro"><b>Wins on</b>No Sun needed at all — any attitude, any eclipse, any orbital distance. The pointing conflict disappears entirely. Gas working fluid means no phase change and no microgravity two-phase problem, which is exactly why NASA chose Brayton over Rankine.</p>
+      <p class="pc con"><b>Loses on</b>Mass, by more than an order of magnitude at this scale — fission favours 100 kWe and up, not 10. And a servicing tug must approach clients to within metres: an unshielded reactor damages the customer's electronics, and approach from an arbitrary direction means 4π shielding, not a shadow shield.</p>
+      <p class="verdict-line"><span class="chip crit">Wrong scale, and irradiates the client</span></p>
+    </div>
+
+    <div class="arch">
+      <div class="arch-top"><span class="arch-id">D</span><h3>ORC driving electric propulsion</h3></div>
+      <p class="sub">Heat engine as sole power source, sized for the thrusting phase. No photovoltaics.</p>
+      <div class="arch-stats">
+        <div><span class="k">System mass</span><span class="v">~200 kg</span></div>
+        <div><span class="k">Deployed area</span><span class="v">~79 m²</span></div>
+        <div><span class="k">Redundancy</span><span class="v">None</span></div>
+        <div><span class="k">Status</span><span class="v">Concept</span></div>
+      </div>
+      <p class="pc pro"><b>Wins on</b>Correctly matches the power profile — electric propulsion is the sustained high-power phase, and a heat engine scales better than an array at high continuous output. Radiation-immune through the belts, where an array degrades most.</p>
+      <p class="pc con"><b>Loses on</b>Single-string power: one puncture, one bearing failure or one failed restart and the vehicle is dead with no fallback. Still needs Sun tracking during proximity operations, or it must shut the loop down.</p>
+      <p class="verdict-line"><span class="chip crit">Unacceptable single-point failure</span></p>
+    </div>
+
+    <div class="arch">
+      <div class="arch-top"><span class="arch-id">E</span><h3>Hybrid — ORC cruise, PV servicing</h3></div>
+      <p class="sub">Large heat engine for the transfer, small array for proximity operations. Mode-switched by mission phase.</p>
+      <div class="arch-stats">
+        <div><span class="k">System mass</span><span class="v">~210 kg</span></div>
+        <div><span class="k">Deployed area</span><span class="v">~82 m²</span></div>
+        <div><span class="k">Specific mass</span><span class="v">21 kg/kWe</span></div>
+        <div><span class="k">Status</span><span class="v">Concept</span></div>
+      </div>
+      <p class="pc pro"><b>Wins on</b>The phase analysis is right: each system is sized for the phase where its weakness doesn't bite, and neither carries the other's worst case. Fixes (D)'s redundancy gap — the array is an independent fallback. Radiation-hard where it matters most.</p>
+      <p class="pc con"><b>Loses on</b>The ORC cannot be parked. Thermal storage covers a 35-minute eclipse, not a servicing campaign lasting hours or days — so you either keep tracking the Sun anyway, or restart a two-phase loop in microgravity on every client. Tug economics require many clients, so that cycling is the mission, not an edge case.</p>
+      <p class="verdict-line"><span class="chip warn">Sound reasoning, blocked by restart</span></p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2 class="prose">Head to head</h2>
+  <figure class="panel scroll" style="margin-top:22px;">
+    <table class="matrix">
+      <caption>All options at 10 kWe. ✓ good · ~ qualified · ✕ disqualifying for this mission.</caption>
+      <thead>
+        <tr>
+          <th>Architecture</th>
+          <th class="n">Mass</th><th class="n">Area</th>
+          <th>Attitude freedom</th><th>Prox-ops safe</th>
+          <th>Radiation</th><th>Duty cycling</th><th>Redundancy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hl">
+          <td>A · PV + battery</td>
+          <td class="n">90 kg</td><td class="n">27 m²</td>
+          <td><span class="mark y">✓</span> cosine loss only</td>
+          <td><span class="mark y">✓</span></td>
+          <td><span class="mark m">~</span> ~8% belt loss</td>
+          <td><span class="mark y">✓</span> instant</td>
+          <td><span class="mark y">✓</span> string-level</td>
+        </tr>
+        <tr>
+          <td>B · Solar dynamic ORC</td>
+          <td class="n">200 kg</td><td class="n">79 m²</td>
+          <td><span class="mark n">✕</span> arcminute tracking</td>
+          <td><span class="mark n">✕</span></td>
+          <td><span class="mark y">✓</span> immune</td>
+          <td><span class="mark n">✕</span> restart hard</td>
+          <td><span class="mark n">✕</span> single loop</td>
+        </tr>
+        <tr>
+          <td>C · Reactor + Brayton</td>
+          <td class="n">1500 kg</td><td class="n">24 m²</td>
+          <td><span class="mark y">✓</span> none needed</td>
+          <td><span class="mark n">✕</span> irradiates client</td>
+          <td><span class="mark y">✓</span> immune</td>
+          <td><span class="mark m">~</span> slow transients</td>
+          <td><span class="mark n">✕</span> single core</td>
+        </tr>
+        <tr>
+          <td>D · ORC + EP only</td>
+          <td class="n">200 kg</td><td class="n">79 m²</td>
+          <td><span class="mark n">✕</span> arcminute tracking</td>
+          <td><span class="mark n">✕</span></td>
+          <td><span class="mark y">✓</span> immune</td>
+          <td><span class="mark n">✕</span> restart hard</td>
+          <td><span class="mark n">✕</span> none</td>
+        </tr>
+        <tr>
+          <td>E · Hybrid ORC + PV</td>
+          <td class="n">210 kg</td><td class="n">82 m²</td>
+          <td><span class="mark m">~</span> PV phase only</td>
+          <td><span class="mark m">~</span> on PV</td>
+          <td><span class="mark y">✓</span> mostly immune</td>
+          <td><span class="mark n">✕</span> restart per client</td>
+          <td><span class="mark y">✓</span> two sources</td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <div class="callout prose">
+    <h3>Why the hybrid doesn't close</h3>
+    <p>Architecture (E) is the strongest of the heat-engine options and its logic is sound — for an electric-propulsion tug the power profile genuinely inverts, with cruise demanding 10–20 kW under a thrust-constrained attitude and servicing demanding under 1 kW under a client-constrained one.</p>
+    <p>It fails on a property of Rankine loops rather than of the reasoning. A solar array can be ignored and picked up again; a two-phase loop cannot. Shut it down and the fluid inventory redistributes wherever surface tension and residual acceleration put it, cold-traps at the loop's coldest point, and has to be re-established on restart with no buoyancy to separate liquid from vapour. The 1980s Space Station programme built a <strong>rotary fluid management device</strong> — a spinning separator — for exactly this reason.</p>
+    <p>And the general lesson behind it: <strong>a second energy converter costs its full mass for the whole mission, while a second energy store costs very little.</strong> That is why the real phase-matched architecture splits along battery, not along turbine.</p>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>Anatomy of the heat-engine options</h2>
+    <p>Architectures B, D and E share the same loop. Four stations, two of which are heat exchangers — and in a spacecraft the condenser and the radiator are the same hardware, which is where the area comes from.</p>
+  </div>
+  <figure class="panel diagram scroll">
+    <svg viewBox="0 0 700 320" role="img" aria-label="Diagram of a closed Rankine loop: a feed pump sends liquid to a solar receiver boiler, vapour expands through a turbine driving an alternator, then condenses in a radiator and returns to the pump.">
+      <g class="d-ray"><path d="M38 44 L94 70"/><path d="M38 72 L94 84"/><path d="M38 100 L94 98"/><path d="M38 128 L94 112"/></g>
+      <text class="d-sub" x="32" y="30">SOLAR INPUT 1361 W/m²</text>
+      <rect class="d-box-hot" x="102" y="54" width="186" height="72" rx="2"/>
+      <text class="d-lbl" x="116" y="80">RECEIVER / BOILER</text>
+      <text class="d-sub" x="116" y="98">heat exchanger — in</text>
+      <text class="d-sub" x="116" y="114">toluene boils at 300 °C</text>
+      <rect class="d-box" x="402" y="54" width="214" height="72" rx="2"/>
+      <text class="d-lbl" x="416" y="80">TURBINE + ALTERNATOR</text>
+      <text class="d-sub" x="416" y="98">vapour expands, shaft turns</text>
+      <text class="d-sub" x="416" y="114">the only station producing work</text>
+      <rect class="d-box-cold" x="402" y="202" width="214" height="72" rx="2"/>
+      <text class="d-lbl" x="416" y="228">CONDENSER = RADIATOR</text>
+      <text class="d-sub" x="416" y="246">heat exchanger — out</text>
+      <text class="d-sub" x="416" y="262">rejects 33 kW at 100 °C</text>
+      <rect class="d-box" x="102" y="202" width="186" height="72" rx="2"/>
+      <text class="d-lbl" x="116" y="228">FEED PUMP</text>
+      <text class="d-sub" x="116" y="246">liquid back up to pressure</text>
+      <text class="d-sub" x="116" y="262">costs ~1% of turbine output</text>
+      <path class="d-pipe-hot" d="M288 90 L394 90"/>
+      <path class="d-pipe-hot" d="M386 85 L396 90 L386 95 Z" fill="var(--hot)"/>
+      <text class="d-state" x="298" y="81">high-P vapour</text>
+      <path class="d-pipe" d="M508 126 L508 194"/>
+      <path class="d-pipe" d="M503 186 L508 196 L513 186 Z" fill="var(--line-strong)"/>
+      <text class="d-state" x="518" y="165">low-P vapour</text>
+      <path class="d-pipe-cold" d="M402 238 L296 238"/>
+      <path class="d-pipe-cold" d="M304 233 L294 238 L304 243 Z" fill="var(--cold)"/>
+      <text class="d-state" x="310" y="229">liquid</text>
+      <path class="d-pipe" d="M195 202 L195 134"/>
+      <path class="d-pipe" d="M190 142 L195 132 L200 142 Z" fill="var(--line-strong)"/>
+      <text class="d-state" x="92" y="172">high-P liquid</text>
+      <g class="d-rad"><path d="M624 224 L672 218"/><path d="M624 239 L672 239"/><path d="M624 254 L672 260"/></g>
+      <text class="d-sub" x="584" y="292">RADIATION TO DEEP SPACE</text>
+    </svg>
+  </figure>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>Working-fluid trade study</h2>
+    <p>For any of the heat-engine options the fluid sets how much radiator you carry. The governing property is <strong>critical temperature</strong> — above it the fluid cannot be boiled at all, so it caps the hot side and therefore the Carnot ceiling. Normal boiling point, the usual way refrigerant tables are sorted, is close to irrelevant here.</p>
+    <p>Set the cycle conditions below and everything recomputes. Ranking is by radiator area per kilowatt, because in a spacecraft that is what becomes mass.</p>
+  </div>
+
+  <figure class="panel" style="margin-top:28px;">
+    <p class="fig-title">Critical temperature — the hot-side ceiling</p>
+    <p class="fig-sub">Higher is better. Hover a bar for the full property set.</p>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--cold)"></i> Halocarbon refrigerants</span>
+      <span><i class="sw" style="background:var(--hot)"></i> Fluids actually used in space Rankine work</span>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="axis-marks">
+      <span></span>
+      <span class="axis-inner"><i>0</i><i>100</i><i>200</i><i>300 °C</i></span>
+      <span style="text-align:right;">T<sub>crit</sub></span>
+    </div>
+    <figcaption>Mercury is off this scale at 1 477 °C, which is why mercury Rankine was the 1960s answer for high-power reactors despite everything else about handling mercury.</figcaption>
+  </figure>
+
+  <div class="tool">
+    <div class="controls">
+      <div class="ctl">
+        <label for="t-hot">Boiler temperature <output id="o-hot">300 °C</output></label>
+        <input type="range" id="t-hot" min="40" max="400" step="5" value="300">
+        <p class="hint">Set by the heat source — concentrator or reactor.</p>
+      </div>
+      <div class="ctl">
+        <label for="t-cold">Condenser temperature <output id="o-cold">100 °C</output></label>
+        <input type="range" id="t-cold" min="-40" max="200" step="5" value="100">
+        <p class="hint">Hotter condensing shrinks the radiator but cuts efficiency.</p>
+      </div>
+      <div class="ctl">
+        <label for="p-el">Electrical power <output id="o-pel">10.0 kWe</output></label>
+        <input type="range" id="p-el" min="0.1" max="50" step="0.1" value="10">
+        <p class="hint">The reference tug bus is 10 kWe.</p>
+      </div>
+      <div class="ctl">
+        <label for="f-car">Fraction of Carnot <output id="o-car">65%</output></label>
+        <input type="range" id="f-car" min="30" max="85" step="1" value="65">
+        <p class="hint">Small space turbomachinery realistically achieves 60–70%.</p>
+      </div>
+    </div>
+    <div class="readout">
+      <div><span class="k">Cycle efficiency</span><span class="v" id="r-eff">—</span></div>
+      <div><span class="k">Heat to collect</span><span class="v" id="r-qin">—</span></div>
+      <div><span class="k">Heat to radiate</span><span class="v" id="r-qrej">—</span></div>
+      <div><span class="k">Best fluid here</span><span class="v" id="r-best">—</span></div>
+      <div><span class="k">vs. PV array area</span><span class="v" id="r-pv">—</span></div>
+    </div>
+    <div class="tool-table-wrap">
+      <table class="trade">
+        <thead>
+          <tr><th>Fluid</th><th class="n">T<sub>crit</sub></th><th class="n">Boiler P</th><th class="n">Cond. P</th><th class="n">Radiator</th><th>Status</th></tr>
+        </thead>
+        <tbody id="trade-body"></tbody>
+      </table>
+    </div>
+    <p class="tool-foot">Saturation pressures use a two-point Clausius–Clapeyron fit anchored on each fluid's normal boiling point and critical point — it returns 10.83 bar for R-12 at 45 °C against a measured 10.84, and 3.04 bar at 0 °C against 3.0. Good to a few percent; fine for trade studies, not for detailed design.</p>
+  </div>
+
+  <div class="prose" style="margin-top:30px;">
+    <h3 style="font-size:1rem;">What the tool shows</h3>
+    <p>At a concentrator-realistic 300 °C, <strong>toluene and cyclopentane dominate and every halocarbon refrigerant is greyed out as supercritical</strong> — their critical temperatures are simply below the boiler. Drop the boiler to 120 °C and it inverts: the refrigerants become feasible and toluene won't raise useful pressure.</p>
+    <p>There is no best fluid, only a best fluid for a source temperature. Three constraints sit outside the thermodynamics and rule out most of the halocarbon column regardless: CFCs decompose above roughly 200 °C into HF and HCl inside a sealed loop, R-11/R-12/R-114 are Montreal Protocol banned and unobtainable, and <em>wet</em> fluids such as R-12 and R-21 expand into the two-phase region like steam does, eroding blades unless superheated. Toluene, cyclopentane and R-245fa avoid all three.</p>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>What has actually been built</h2>
+    <p>Every programme that reached flight or qualified hardware is listed below. The pattern is consistent and worth reading before committing to a cycle: <strong>each one that had to actually work chose a cycle with no phase change.</strong> Brayton keeps the working fluid a gas; Stirling seals it in a piston. Both sidestep microgravity two-phase flow, which is the recurring reason Rankine loses.</p>
+  </div>
+
+  <figure class="panel scroll">
+    <table>
+      <thead><tr><th>Programme</th><th>Cycle &amp; fluid</th><th class="n">Scale</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="https://ntrs.nasa.gov/api/citations/19680021692/downloads/19680021692.pdf">SNAP-8</a><span class="formula">NASA / AEC, 1960s</span></td>
+          <td>Mercury Rankine, NaK primary loop, reactor-heated</td>
+          <td class="n">35 kWe</td>
+          <td><span class="chip warn">Ground-qualified</span> 25 400+ hours of testing. Never flown.</td>
+        </tr>
+        <tr>
+          <td><a href="https://ntrs.nasa.gov/citations/19880024567">Space Station ORC</a><span class="formula">NASA Lewis / Sundstrand, 1980s</span></td>
+          <td>Organic Rankine, toluene, concentrator + thermal storage</td>
+          <td class="n">~25 kWe</td>
+          <td><span class="chip warn">Hardware built</span> Toluene stability proven to 30-year life; <a href="https://ntrs.nasa.gov/citations/19880020488">rotary separator tested</a>. Lost to photovoltaics.</td>
+        </tr>
+        <tr>
+          <td><a href="https://ntrs.nasa.gov/citations/19970012688">Solar Dynamic Ground Test</a><span class="formula">NASA Lewis, 1994–98</span></td>
+          <td>Closed Brayton, He–Xe gas — single phase</td>
+          <td class="n">2.08 kWe</td>
+          <td><span class="chip good">TRL 6</span> 783 hours of power generation, &gt;15% system efficiency.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.nasa.gov/news-release/demonstration-proves-nuclear-fission-system-can-provide-space-exploration-power/">KRUSTY / Kilopower</a><span class="formula">NASA / LANL, 2018</span></td>
+          <td>Stirling engines, sodium heat pipes, cast U-235 core</td>
+          <td class="n">1–10 kWe</td>
+          <td><span class="chip good">Full-power nuclear test</span> Nominal and severe fault scenarios, March 2018.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.nasa.gov/centers-and-facilities/glenn/nasas-fission-surface-power-project-energizes-lunar-exploration">Fission Surface Power</a><span class="formula">NASA / DOE, active</span></td>
+          <td>Closed Brayton cycle, fission-heated</td>
+          <td class="n">100 kWe</td>
+          <td><span class="chip good">Live · target 2030</span> <a href="https://www.ans.org/news/article-7674/nasa-doe-solidify-collaboration-on-a-lunar-surface-reactor/">MOU January 2026</a>. Westinghouse on the reactor; Rolls-Royce NA, Brayton Energy and GE on converters.</td>
+        </tr>
+        <tr>
+          <td><a href="https://ntrs.nasa.gov/citations/20260002550">Dynamic Radioisotope Power</a><span class="formula">NASA Glenn, active</span></td>
+          <td>Free-piston Stirling on Pu-238 or Am-241</td>
+          <td class="n">~100–500 We</td>
+          <td><span class="chip good">Live</span> Am-241 testbed tested 2025, second version through 2026. Targeting &gt;20% vs ~6% for thermoelectrics.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.nasa.gov/pdf/473486main_iss_atcs_overview.pdf">ISS thermal control</a><span class="formula">Flying continuously</span></td>
+          <td>Single-phase ammonia external loops, water internal</td>
+          <td class="n">70 kW<sub>th</sub></td>
+          <td><span class="chip good">Operational</span> Six radiator wings, 23.3 × 3.4 m. Heat transport, not generation — but the best-proven space heat-exchanger hardware there is.</td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+</section>
+
+<section>
+  <div class="prose">
+    <h2>Recommendation</h2>
+    <p>For the reference vehicle, <strong>architecture A</strong> — photovoltaic plus battery. It is 2.2× lighter and 2.9× more compact than the best heat-engine option, it is the only one compatible with the attitude demands of proximity operations, and it is the only one with flight heritage on this mission class.</p>
+    <p>The one real argument against it is belt radiation damage, and that has an answer which is not a heat engine. <a href="https://www.researchgate.net/publication/237733253_Stretched_Lens_Solar_Array_The_Best_Choice_for_Harsh_Orbits">Stretched lens arrays</a> concentrate onto a narrow cell strip, using roughly eight times less cell area so thick radiation-hard coverglass becomes affordable. Their degradation has been modelled in SPENVIS <em>specifically for a LEO-to-GEO tug and a lunar cargo tug</em>. The acceptance angle of about ±2° is manageable on a gimballed wing while the bus points elsewhere — unlike the arcminutes a thermal concentrator needs.</p>
+    <h3 style="font-size:1rem;margin-top:26px;">Where the heat-engine architectures do belong</h3>
+    <ul class="tight">
+      <li><strong>Planetary surfaces.</strong> Gravity returns, so two-phase separation stops being a research problem, and lunar night defeats photovoltaics outright. This is the live case — see the <a href="https://arxiv.org/pdf/1904.03944">lunar ORC proposal</a>.</li>
+      <li><strong>Above ~50 kWe.</strong> Arrays scale linearly in area while heat engines improve with size and temperature. The crossover is well above a servicing tug.</li>
+      <li><strong>As a bottoming cycle</strong> on a reactor's Brayton exhaust — low-grade heat the topping cycle cannot use, which is precisely ORC's home ground.</li>
+      <li><strong>Beyond Mars.</strong> Solar flux falls as 1/r²; at Jupiter it is 50 W/m², about 3.7% of Earth's. Solar anything stops working and radioisotope Stirling takes over.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2 class="prose">Sources</h2>
+  <div class="links">
+    <div>
+      <h4>Primary</h4>
+      <ul>
+        <li><a href="https://ntrs.nasa.gov/citations/19970012688">2 kWe Solar Dynamic Ground Test Demonstration</a><span>End-to-end account of a solar heat engine in a space environment</span></li>
+        <li><a href="https://ntrs.nasa.gov/citations/19880024567">Toluene stability, Space Station Rankine system</a><span>Why toluene and not a refrigerant</span></li>
+        <li><a href="https://ntrs.nasa.gov/citations/19880020488">Rotary fluid management device &amp; shear-flow condenser</a><span>How two-phase-in-zero-g was handled</span></li>
+        <li><a href="https://ntrs.nasa.gov/api/citations/19680021692/downloads/19680021692.pdf">SNAP-8 power conversion assessment</a><span>Mercury Rankine in full engineering detail</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Comparative</h4>
+      <ul>
+        <li><a href="https://www.engineering.upenn.edu/~lior/documents/Analysisandcomparisonofsolar-heatdrivencyclesforspacepowergeneration-published.pdf">Stirling vs. Brayton vs. Rankine for space power</a><span>The head-to-head before committing to a cycle</span></li>
+        <li><a href="https://arxiv.org/pdf/1904.03944">An ORC for uninterrupted lunar power</a><span>The live descendant of architecture B</span></li>
+        <li><a href="https://www.osti.gov/biblio/1478765">Dynamic vs. static conversion for NASA missions</a><span>When a heat engine beats a thermoelectric</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Tug-specific</h4>
+      <ul>
+        <li><a href="https://www.researchgate.net/publication/237733253_Stretched_Lens_Solar_Array_The_Best_Choice_for_Harsh_Orbits">Stretched Lens Array for harsh orbits</a><span>Modelled for LEO-to-GEO and lunar cargo tugs</span></li>
+        <li><a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2018SW001913">Radiation effects during electric orbit raising</a><span>The ~8% belt degradation figure</span></li>
+        <li><a href="https://www.nasa.gov/centers-and-facilities/glenn/nasas-fission-surface-power-project-energizes-lunar-exploration">NASA Fission Surface Power</a><span>Architecture C as actually being built</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Fluid properties from standard references (NIST / ASHRAE). Mass and area figures are first-order estimates computed from the assumptions stated in each section — intended for comparing architectures, not for design. Solar dynamic specific mass is drawn from Space Station-era studies at 75 kWe and would be worse when scaled down to 10 kWe.</p>
+</footer>
+
+</div>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html;
+    tip.style.opacity = '1';
+    var r = tip.getBoundingClientRect();
+    var left = x + 14, top = y - r.height - 12;
+    if (left + r.width > window.innerWidth - 8) left = x - r.width - 14;
+    if (top < 8) top = y + 18;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.style.opacity = '0'; }
+
+  /* ---------------- critical-temperature bars ---------------- */
+  var FLUIDS = [
+    {n:'Toluene',   f:'C₇H₈',     tc:318.6, nbp:110.6, m:92.1,  ref:true},
+    {n:'Cyclopentane',f:'C₅H₁₀',  tc:238.6, nbp:49.2,  m:70.1,  ref:true},
+    {n:'R-11',      f:'CCl₃F',    tc:198.0, nbp:23.8,  m:137.4},
+    {n:'R-123',     f:'CHCl₂CF₃', tc:183.7, nbp:27.8,  m:152.9},
+    {n:'R-21',      f:'CHCl₂F',   tc:178.5, nbp:8.9,   m:102.9},
+    {n:'R-31',      f:'CH₂ClF',   tc:154.3, nbp:-9.1,  m:68.5},
+    {n:'R-245fa',   f:'C₃H₃F₅',   tc:154.0, nbp:15.1,  m:134.1},
+    {n:'R-133a',    f:'C₂H₂ClF₃', tc:153.8, nbp:6.1,   m:118.5},
+    {n:'R-600',     f:'n-butane', tc:152.0, nbp:-0.5,  m:58.1},
+    {n:'R-114',     f:'C₂Cl₂F₄',  tc:145.7, nbp:3.6,   m:170.9},
+    {n:'RC-318',    f:'c-C₄F₈',   tc:115.2, nbp:-6.0,  m:200.0},
+    {n:'R-12',      f:'CCl₂F₂',   tc:112.0, nbp:-29.8, m:120.9}
+  ];
+  var MAXT = 330, barsEl = document.getElementById('bars');
+  FLUIDS.forEach(function(d){
+    var row = document.createElement('div');
+    row.className = 'bar-row';
+    row.tabIndex = 0;
+    row.innerHTML =
+      '<span class="bar-name">' + d.n + ' <em>' + d.f + '</em></span>' +
+      '<span class="bar-track"><span class="bar" style="width:' + (d.tc / MAXT * 100).toFixed(1) +
+        '%;background:' + (d.ref ? 'var(--hot)' : 'var(--cold)') + ';"></span></span>' +
+      '<span class="bar-val">' + d.tc.toFixed(1) + ' °C</span>';
+    var html = '<b>' + d.n + '</b> &middot; ' + d.f + '<br>T_crit &nbsp;' + d.tc.toFixed(1) +
+               ' °C<br>Boiling &nbsp;' + d.nbp.toFixed(1) + ' °C<br>Molar mass &nbsp;' + d.m.toFixed(1) + ' g/mol';
+    row.addEventListener('mousemove', function(e){ showTip(html, e.clientX, e.clientY); });
+    row.addEventListener('mouseleave', hideTip);
+    row.addEventListener('focus', function(){
+      var r = row.getBoundingClientRect(); showTip(html, r.left + 140, r.top + 10);
+    });
+    row.addEventListener('blur', hideTip);
+    barsEl.appendChild(row);
+  });
+
+  /* ---------------- radiator curve ---------------- */
+  var SIG = 5.670374e-8, EPS = 0.85;
+  function flux(T){ return EPS * SIG * Math.pow(T, 4); }
+  var W = 700, H = 380, ML = 68, MR = 26, MT = 22, MB = 48;
+  var T0 = 200, T1 = 450, Q1 = 2000;
+  var PW = W - ML - MR, PH = H - MT - MB;
+  function sx(T){ return ML + (T - T0) / (T1 - T0) * PW; }
+  function sy(q){ return MT + PH - Math.min(q, Q1) / Q1 * PH; }
+
+  var svg = document.getElementById('lc'), NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, text){
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+  [0, 500, 1000, 1500, 2000].forEach(function(q){
+    el('line', {x1:ML, x2:ML + PW, y1:sy(q), y2:sy(q), class:'lc-grid'});
+    el('text', {x:ML - 10, y:sy(q) + 4, class:'lc-tick', 'text-anchor':'end'}, q);
+  });
+  [200, 250, 300, 350, 400, 450].forEach(function(T){
+    el('line', {x1:sx(T), x2:sx(T), y1:MT + PH, y2:MT + PH + 6, class:'lc-axis'});
+    el('text', {x:sx(T), y:MT + PH + 22, class:'lc-tick', 'text-anchor':'middle'}, T);
+  });
+  el('line', {x1:ML, x2:ML, y1:MT, y2:MT + PH, class:'lc-axis'});
+  el('line', {x1:ML, x2:ML + PW, y1:MT + PH, y2:MT + PH, class:'lc-axis'});
+  el('text', {x:ML, y:H - 8, class:'lc-axlabel'}, 'Radiator temperature · kelvin');
+  el('text', {x:0, y:0, class:'lc-axlabel', transform:'translate(16,' + (MT + PH) + ') rotate(-90)'}, 'Rejection · W/m²');
+
+  var d = '';
+  for (var T = T0; T <= T1; T += 2.5) d += (d ? 'L' : 'M') + sx(T).toFixed(2) + ' ' + sy(flux(T)).toFixed(2) + ' ';
+  el('path', {d:d + 'L' + sx(T1) + ' ' + sy(0) + ' L' + sx(T0) + ' ' + sy(0) + ' Z', class:'lc-area'});
+  el('path', {d:d, class:'lc-line'});
+
+  [{T:290, label:'Refrigerant condenser', col:'var(--crit)', dx:10, dy:-14},
+   {T:360, label:'Toluene condenser', col:'var(--good)', dx:-10, dy:-16, anchor:'end'}
+  ].forEach(function(p){
+    var q = flux(p.T);
+    el('line', {x1:sx(p.T), x2:sx(p.T), y1:sy(q), y2:MT + PH, class:'lc-cross'});
+    el('circle', {cx:sx(p.T), cy:sy(q), r:5, fill:p.col, class:'lc-dot'});
+    el('text', {x:sx(p.T) + p.dx, y:sy(q) + p.dy, class:'lc-note', 'text-anchor':p.anchor || 'start'},
+       p.label + ' · ' + Math.round(q) + ' W/m²');
+  });
+
+  var hv = el('line', {x1:0, x2:0, y1:MT, y2:MT + PH, class:'lc-cross', opacity:0});
+  var hd = el('circle', {cx:0, cy:0, r:5, fill:'var(--cold)', class:'lc-dot', opacity:0});
+  svg.addEventListener('mousemove', function(e){
+    var r = svg.getBoundingClientRect();
+    var xUser = (e.clientX - r.left) / r.width * W;
+    if (xUser < ML || xUser > ML + PW){ hideTip(); hv.setAttribute('opacity', 0); hd.setAttribute('opacity', 0); return; }
+    var T = T0 + (xUser - ML) / PW * (T1 - T0), q = flux(T);
+    hv.setAttribute('x1', sx(T)); hv.setAttribute('x2', sx(T)); hv.setAttribute('opacity', 1);
+    hd.setAttribute('cx', sx(T)); hd.setAttribute('cy', sy(q)); hd.setAttribute('opacity', 1);
+    showTip('<b>' + Math.round(T) + ' K</b> &nbsp;(' + Math.round(T - 273.15) + ' °C)<br>' +
+            Math.round(q) + ' W/m² rejected<br><span style="opacity:.7">' +
+            (q / 1000 * 10).toFixed(1) + ' m² per 10 kW</span>', e.clientX, e.clientY);
+  });
+  svg.addEventListener('mouseleave', function(){
+    hideTip(); hv.setAttribute('opacity', 0); hd.setAttribute('opacity', 0);
+  });
+
+  /* ---------------- fluid trade study ---------------- */
+  var DB = [
+    {n:'R-12',        f:'CCl₂F₂',    m:120.9, tnb:-29.8, tc:112.0, pc:41.4,  tf:-157.7, tmax:200, exp:'wet',  avail:'banned', tox:'A1', note:'CFC'},
+    {n:'R-11',        f:'CCl₃F',     m:137.4, tnb:23.8,  tc:198.0, pc:44.1,  tf:-110.5, tmax:200, exp:'isen', avail:'banned', tox:'A1', note:'CFC'},
+    {n:'R-21',        f:'CHCl₂F',    m:102.9, tnb:8.9,   tc:178.5, pc:51.8,  tf:-135.0, tmax:180, exp:'wet',  avail:'phased', tox:'B1', note:'HCFC'},
+    {n:'R-31',        f:'CH₂ClF',    m:68.5,  tnb:-9.1,  tc:154.3, pc:51.0,  tf:-133.0, tmax:180, exp:'wet',  avail:'none',   tox:'—',  note:''},
+    {n:'R-114',       f:'C₂Cl₂F₄',   m:170.9, tnb:3.6,   tc:145.7, pc:32.6,  tf:-94.0,  tmax:200, exp:'dry',  avail:'banned', tox:'A1', note:'CFC'},
+    {n:'R-123',       f:'CHCl₂CF₃',  m:152.9, tnb:27.8,  tc:183.7, pc:36.6,  tf:-107.2, tmax:200, exp:'isen', avail:'phased', tox:'B1', note:'HCFC'},
+    {n:'R-133a',      f:'C₂H₂ClF₃',  m:118.5, tnb:6.1,   tc:153.8, pc:40.7,  tf:-105.0, tmax:180, exp:'wet',  avail:'none',   tox:'—',  note:''},
+    {n:'RC-318',      f:'c-C₄F₈',    m:200.0, tnb:-6.0,  tc:115.2, pc:27.8,  tf:-39.8,  tmax:300, exp:'dry',  avail:'restr',  tox:'A1', note:'high GWP'},
+    {n:'R-600',       f:'n-butane',  m:58.1,  tnb:-0.5,  tc:152.0, pc:38.0,  tf:-138.3, tmax:250, exp:'wet',  avail:'ok',     tox:'A3', note:'flammable'},
+    {n:'R-245fa',     f:'C₃H₃F₅',    m:134.1, tnb:15.1,  tc:154.0, pc:36.2,  tf:-102.0, tmax:250, exp:'isen', avail:'phased', tox:'B1', note:'modern ORC std'},
+    {n:'Ammonia',     f:'NH₃',       m:17.0,  tnb:-33.3, tc:132.3, pc:113.3, tf:-77.7,  tmax:400, exp:'wet',  avail:'ok',     tox:'B2L',note:'ISS heritage'},
+    {n:'Cyclopentane',f:'C₅H₁₀',     m:70.1,  tnb:49.2,  tc:238.6, pc:45.8,  tf:-93.9,  tmax:275, exp:'dry',  avail:'ok',     tox:'A3', note:'flammable'},
+    {n:'MM siloxane', f:'C₆H₁₈OSi₂', m:162.4, tnb:100.5, tc:245.6, pc:19.3,  tf:-59.0,  tmax:300, exp:'dry',  avail:'ok',     tox:'A1', note:'high-temp ORC'},
+    {n:'Toluene',     f:'C₇H₈',      m:92.1,  tnb:110.6, tc:318.6, pc:41.3,  tf:-95.0,  tmax:400, exp:'dry',  avail:'ok',     tox:'B1', note:'space ORC fluid'},
+    {n:'Water',       f:'H₂O',       m:18.0,  tnb:100.0, tc:374.0, pc:220.6, tf:0.0,    tmax:600, exp:'wet',  avail:'ok',     tox:'A1', note:'baseline'}
+  ];
+  function psat(d, tC){
+    var T = tC + 273.15, Tc = d.tc + 273.15, Tnb = d.tnb + 273.15;
+    if (T >= Tc) return null;
+    return d.pc * Math.exp(Math.log(1.01325 / d.pc) / (Tc / Tnb - 1) * (Tc / T - 1));
+  }
+  var AVAIL = {banned:{c:'bad',t:'Banned'}, phased:{c:'mid',t:'Phase-out'}, none:{c:'bad',t:'Unobtainable'},
+               restr:{c:'mid',t:'Restricted'}, ok:{c:'ok',t:'Available'}};
+  var EXPN = {wet:{c:'mid',t:'Wet — needs superheat'}, isen:{c:'',t:'Isentropic'}, dry:{c:'ok',t:'Dry expansion'}};
+
+  var ids = ['t-hot','t-cold','p-el','f-car'].map(function(i){ return document.getElementById(i); });
+  var body = document.getElementById('trade-body');
+
+  function compute(){
+    var th = +ids[0].value, tc = +ids[1].value, pel = +ids[2].value, fc = +ids[3].value / 100;
+    if (tc > th - 20){ tc = th - 20; ids[1].value = tc; }
+    document.getElementById('o-hot').textContent = th + ' °C';
+    document.getElementById('o-cold').textContent = tc + ' °C';
+    document.getElementById('o-pel').textContent = pel.toFixed(1) + ' kWe';
+    document.getElementById('o-car').textContent = Math.round(fc * 100) + '%';
+
+    var Th = th + 273.15, Tc = tc + 273.15;
+    var eff = fc * (1 - Tc / Th);
+    var qin = pel / eff, qrej = qin - pel;
+    var qflux = 0.85 * SIG * Math.pow(Tc - 10, 4);
+    var radArea = qrej * 1000 / qflux;
+    var pvArea = pel * 1000 / (1361 * 0.30);
+    var collArea = qin * 1000 / (1361 * 0.85);
+
+    document.getElementById('r-eff').innerHTML = (eff * 100).toFixed(1) + '<small> %</small>';
+    document.getElementById('r-qin').innerHTML = qin.toFixed(1) + '<small> kW</small>';
+    document.getElementById('r-qrej').innerHTML = qrej.toFixed(1) + '<small> kW</small>';
+
+    var rows = DB.map(function(d){
+      var r = {d:d, dead:false, why:''};
+      if (th > d.tc - 5){ r.dead = true; r.why = 'Above critical temperature (' + d.tc + ' °C)'; }
+      else if (tc < d.tf + 5){ r.dead = true; r.why = 'Would freeze (' + d.tf + ' °C)'; }
+      if (!r.dead){
+        r.pb = psat(d, th); r.pc_ = psat(d, tc); r.area = radArea;
+        if (r.pb > d.pc){ r.dead = true; r.why = 'Supercritical at boiler'; }
+      }
+      return r;
+    });
+    var live = rows.filter(function(r){ return !r.dead; });
+    live.sort(function(a, b){
+      var sa = (a.d.avail === 'ok' ? 0 : 1) + (a.d.exp === 'wet' ? 0.5 : 0);
+      var sb = (b.d.avail === 'ok' ? 0 : 1) + (b.d.exp === 'wet' ? 0.5 : 0);
+      return sa - sb || a.d.tc - b.d.tc;
+    });
+    rows = live.concat(rows.filter(function(r){ return r.dead; }));
+    var best = live[0];
+    document.getElementById('r-best').innerHTML = best
+      ? best.d.n + '<small> &nbsp;' + radArea.toFixed(1) + ' m² rad</small>' : '<small>none viable</small>';
+    document.getElementById('r-pv').innerHTML = best
+      ? ((collArea + radArea) / pvArea).toFixed(1) + '×<small> the area</small>' : '—';
+
+    body.innerHTML = '';
+    rows.forEach(function(r, i){
+      var d = r.d, tr = document.createElement('tr');
+      if (r.dead) tr.className = 'dead'; else if (r === best) tr.className = 'best';
+      var flags = '';
+      if (!r.dead){
+        var a = AVAIL[d.avail], e = EXPN[d.exp];
+        flags += '<span class="flag ' + a.c + '">' + a.t + '</span><span class="flag ' + e.c + '">' + e.t + '</span>';
+        if (th > d.tmax) flags += '<span class="flag bad">Decomposes above ' + d.tmax + ' °C</span>';
+        if (d.tox === 'B1' || d.tox === 'B2L') flags += '<span class="flag mid">Toxic ' + d.tox + '</span>';
+        if (d.note) flags += '<span class="flag">' + d.note + '</span>';
+      } else {
+        flags = '<span class="flag bad">' + r.why + '</span>';
+      }
+      tr.innerHTML =
+        '<td><span class="rank">' + (r.dead ? '—' : (i + 1)) + '</span> <span class="fluid">' + d.n +
+          '</span><span class="formula">' + d.f + ' · ' + d.m.toFixed(1) + ' g/mol</span></td>' +
+        '<td class="n">' + d.tc.toFixed(0) + ' °C</td>' +
+        '<td class="n">' + (r.dead || r.pb == null ? '—' : r.pb.toFixed(1) + ' bar') + '</td>' +
+        '<td class="n">' + (r.dead || r.pc_ == null ? '—' : r.pc_.toFixed(2) + ' bar') + '</td>' +
+        '<td class="barcell n">' + (r.dead ? '—' : r.area.toFixed(1) + ' m²<i style="width:100%"></i>') + '</td>' +
+        '<td><div class="flagline">' + flags + '</div></td>';
+      body.appendChild(tr);
+    });
+  }
+  ids.forEach(function(el){ el.addEventListener('input', compute); });
+  compute();
+})();
+</script>
